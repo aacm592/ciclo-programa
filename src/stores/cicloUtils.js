@@ -24,7 +24,7 @@ export const crearEncabezadoBase = () => ({
   distrito: 'Cochabamba',
   grupo: 'Kairos',
   tropa: '',
-  cicloNumero: 1,
+  cicloNumero: '',
   fechaInicio: '',
   fechaFin: ''
 })
@@ -39,7 +39,8 @@ export const crearEvaluacionBase = () => ({
   cumplePrograma: '',
   cumpleObjetivo: '',
   contribuyeObjetivos: '',
-  coherenciaEnfasis: ''
+  coherenciaEnfasis: '',
+  narrativa: ''
 })
 
 export const crearProgramaBase = () => ({
@@ -63,7 +64,17 @@ export const crearProgramaBase = () => ({
     { id: 2, area: '', media: '', tardia: '' },
     { id: 3, area: '', media: '', tardia: '' }
   ],
+  asistencia: crearAsistenciaBase(),
   evaluacion: crearEvaluacionBase()
+})
+
+export const crearAsistenciaBase = () => ({
+  total: 0,
+  varones: 0,
+  mujeres: 0,
+  ultimaReunion: 0,
+  nuevos: 0,
+  dirigentes: 0
 })
 
 export const storage = {
@@ -113,6 +124,7 @@ export const generarSabados = (fechaInicio, fechaFin, cronogramaPrevio = []) => 
       programa: {
         ...base,
         ...(existente?.programa ?? {}),
+        asistencia: { ...base.asistencia, ...(existente?.programa?.asistencia ?? {}) },
         evaluacion: { ...base.evaluacion, ...(existente?.programa?.evaluacion ?? {}) }
       }
     })

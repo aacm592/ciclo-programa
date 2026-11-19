@@ -8,13 +8,14 @@ import {
   generarId,
   crearEncabezadoBase,
   crearFilasBase,
+  crearAsistenciaBase,
   crearEvaluacionBase,
   crearProgramaBase,
   storage,
   generarSabados
 } from './cicloUtils'
 
-export { crearEncabezadoBase, crearFilasBase, crearEvaluacionBase, crearProgramaBase }
+export { crearEncabezadoBase, crearFilasBase, crearAsistenciaBase, crearEvaluacionBase, crearProgramaBase }
 
 export const useCicloStore = defineStore('ciclo', () => {
   const guardado = storage.leer(CLAVE_ESTADO) || {}
@@ -71,6 +72,7 @@ export const useCicloStore = defineStore('ciclo', () => {
   )
   const tieneCicloCreado = computed(() => Boolean(rama.value || tieneDatosGuardados.value))
   const reunionesValidas = computed(() => cronograma.value.filter((s) => !s.cancelado))
+  const cumpleMinimoReuniones = computed(() => reunionesValidas.value.length >= 12)
 
   // Acciones: Colecciones
   const agregarDirigente = (nombre) => {
@@ -95,6 +97,62 @@ export const useCicloStore = defineStore('ciclo', () => {
     if (refLista.value.length > MIN_FILAS) {
       refLista.value = refLista.value.filter((item) => item.id !== id)
     }
+  }
+
+  // Acciones: Respaldo Offline (.json)
+  const exportarRespaldoJSON = () => {
+    const payload = {
+      version: 1,
+      fechaRespaldo: new Date().toISOString(),
+      datos: {
+        rama: rama.value,
+        encabezado: encabezado.value,
+        diagnosticos: diagnosticos.value,
+        enfasis: enfasis.value,
+        juegoDemocratico: juegoDemocratico.value,
+        actividadesSeleccionadas: actividadesSeleccionadas.value,
+        cronograma: cronograma.value,
+        dirigentes: dirigentes.value
+      }
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `respaldo_ciclo_${encabezado.value.tropa || 'unidad'}_c${encabezado.value.cicloNumero}.json`
+    document.body.appendChild(a)
+    a.click()
+    URL.revokeObjectURL(url)
+    a.remove()
+  }
+
+  const importarRespaldoJSON = (archivo) => {
+    return new Promise((resolve, reject) => {
+      if (!archivo) return reject(new Error('No se seleccionó ningún archivo.'))
+      const lector = new FileReader()
+      lector.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result)
+          const d = parsed.datos || parsed
+          if (!d.encabezado || !Array.isArray(d.cronograma)) {
+            return reject(new Error('El archivo no tiene un formato válido de Ciclo de Programa.'))
+          }
+          rama.value = d.rama || RAMA_DEFAULT
+          encabezado.value = { ...crearEncabezadoBase(), ...d.encabezado }
+          diagnosticos.value = d.diagnosticos || crearFilasBase()
+          enfasis.value = d.enfasis || crearFilasBase()
+          juegoDemocratico.value = d.juegoDemocratico || ''
+          actividadesSeleccionadas.value = d.actividadesSeleccionadas || ['', '', '']
+          cronograma.value = d.cronograma || []
+          if (Array.isArray(d.dirigentes)) dirigentes.value = d.dirigentes
+          resolve(true)
+        } catch {
+          reject(new Error('Error al leer el archivo JSON.'))
+        }
+      }
+      lector.onerror = () => reject(new Error('No se pudo leer el archivo seleccionado.'))
+      lector.readAsText(archivo)
+    })
   }
 
   // Acciones: Cronograma y ciclo
@@ -165,12 +223,15 @@ export const useCicloStore = defineStore('ciclo', () => {
     tieneDatosGuardados,
     tieneCicloCreado,
     reunionesValidas,
+    cumpleMinimoReuniones,
     agregarDirigente,
     eliminarDirigente,
     agregarDiagnostico: () => agregarFila(diagnosticos),
     eliminarDiagnostico: (id) => eliminarFila(diagnosticos, id),
     agregarEnfasis: () => agregarFila(enfasis),
     eliminarEnfasis: (id) => eliminarFila(enfasis, id),
+    exportarRespaldoJSON,
+    importarRespaldoJSON,
     generarSemanas,
     limpiarDatos,
     crearNuevoCiclo,
