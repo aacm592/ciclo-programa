@@ -145,7 +145,7 @@ watch(reunionActivaIndex, (newIndex) => {
                   {{ fila.actividad || 'Actividad sin nombre' }}
                 </p>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Resp: {{ fila.responsables || 'N/A' }} | {{ fila.duracion }} min
+                  Resp: {{ fila.responsables || 'N/A' }}<template v-if="fila.duracion != null && fila.duracion !== ''"> | {{ fila.duracion }} min</template>
                 </p>
               </div>
             </li>

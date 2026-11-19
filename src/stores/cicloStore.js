@@ -17,6 +17,21 @@ import {
 
 export { crearEncabezadoBase, crearFilasBase, crearAsistenciaBase, crearEvaluacionBase, crearProgramaBase }
 
+const normalizarDuraciones = (cronograma) => {
+  if (!Array.isArray(cronograma)) return cronograma
+
+  for (const reunion of cronograma) {
+    const horario = reunion?.programa?.horario
+    if (!Array.isArray(horario)) continue
+
+    for (const fila of horario) {
+      // Los ciclos antiguos guardaban la duración inicial con la unidad incluida.
+      if (fila?.duracion === '15 min') fila.duracion = 15
+    }
+  }
+  return cronograma
+}
+
 export const useCicloStore = defineStore('ciclo', () => {
   const guardado = storage.leer(CLAVE_ESTADO) || {}
 
@@ -29,7 +44,7 @@ export const useCicloStore = defineStore('ciclo', () => {
   const enfasis = ref(guardado.enfasis || crearFilasBase())
   const juegoDemocratico = ref(guardado.juegoDemocratico || '')
   const actividadesSeleccionadas = ref(guardado.actividadesSeleccionadas || ['', '', ''])
-  const cronograma = ref(guardado.cronograma || [])
+  const cronograma = ref(normalizarDuraciones(guardado.cronograma || []))
   const errorGenerarSemanas = ref('')
   const dirigentes = ref(storage.leer(CLAVE_DIRIGENTES, []))
 
@@ -143,7 +158,7 @@ export const useCicloStore = defineStore('ciclo', () => {
           enfasis.value = d.enfasis || crearFilasBase()
           juegoDemocratico.value = d.juegoDemocratico || ''
           actividadesSeleccionadas.value = d.actividadesSeleccionadas || ['', '', '']
-          cronograma.value = d.cronograma || []
+          cronograma.value = normalizarDuraciones(d.cronograma)
           if (Array.isArray(d.dirigentes)) dirigentes.value = d.dirigentes
           resolve(true)
         } catch {
