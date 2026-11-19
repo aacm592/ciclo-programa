@@ -62,7 +62,7 @@ const eliminarFila = (id) => {
       </h4>
     </div>
 
-    <div class="overflow-x-auto rounded-xl border border-gris-lavanda/20 dark:border-white/10 bg-white/30 dark:bg-slate-900/40 shadow-sm">
+    <div class="scrollbar-horizontal rounded-xl border border-gris-lavanda/20 dark:border-white/10 bg-white/30 dark:bg-slate-900/40 shadow-sm">
       <table class="w-full text-sm text-left">
         <thead class="text-xs text-morado dark:text-slate-200 uppercase bg-white/50 dark:bg-black/40 border-b border-gris-lavanda/20 dark:border-white/10">
           <tr>

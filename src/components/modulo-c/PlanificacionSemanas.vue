@@ -28,12 +28,13 @@ const reunion = computed(() => reuniones.value[indiceActivo.value] ?? null)
 
   <div v-else class="semanas">
     <!-- Pestañas de navegación -->
-    <nav class="semanas__tabs">
+    <nav class="semanas__tabs scrollbar-horizontal" aria-label="Planificación de reuniones">
       <button
         v-for="(item, index) in reuniones"
         :key="item.fecha"
         type="button"
         class="semanas__tab"
+        :aria-current="indiceActivo === index ? 'true' : undefined"
         :class="{ 'semanas__tab--activa': indiceActivo === index }"
         @click="indiceElegido = index"
       >
@@ -95,7 +96,7 @@ const reunion = computed(() => reuniones.value[indiceActivo.value] ?? null)
 
 /* --- Pestañas --- */
 .semanas__tabs {
-  @apply flex overflow-x-auto gap-2 pb-2 border-b snap-x border-gris-lavanda/30 dark:border-white/10;
+  @apply flex gap-2 pb-2 border-b snap-x border-gris-lavanda/30 dark:border-white/10;
 }
 
 .semanas__tab {
