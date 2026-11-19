@@ -1,6 +1,6 @@
 import { useCicloStore } from '../stores/cicloStore'
 import { jsPDF } from 'jspdf'
-import { generarModuloA } from '../utils/pdfBuilders'
+import { generarModuloA, generarModuloB, generarModuloC } from '../utils/pdfBuilders'
 
 /**
  * Composable que proporciona la función para imprimir o exportar la planificación en PDF
@@ -28,6 +28,8 @@ export function useExportarPDF() {
     })
 
     generarModuloA(doc, store)
+    generarModuloB(doc, store)
+    generarModuloC(doc, store)
 
     const unidad = store.encabezado.tropa || 'Unidad'
     doc.save(`Ciclo_Programa_${unidad}_C${store.encabezado.cicloNumero}.pdf`)
