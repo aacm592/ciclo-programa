@@ -1,11 +1,21 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue'
-import { useCicloStore } from '../../stores/cicloStore'
+import { useCicloStore, crearAsistenciaBase, crearEvaluacionBase } from '../../stores/cicloStore'
 import GlassTextarea from '../common/GlassTextarea.vue'
+import GlassInput from '../common/GlassInput.vue'
 
 const store = useCicloStore()
 const reunionActivaIndex = ref(0)
 const reunionSeleccionada = ref(null)
+
+const OPCIONES_EVALUACION = ['Sí', 'No', 'Parcial']
+
+const PREGUNTAS_EVALUACION = [
+  { key: 'cumplePrograma', label: '¿Se cumplió el programa?' },
+  { key: 'cumpleObjetivo', label: '¿Se cumplió el objetivo de la actividad principal?' },
+  { key: 'contribuyeObjetivos', label: '¿Se logró contribuir al desarrollo de los objetivos?' },
+  { key: 'coherenciaEnfasis', label: '¿Las actividades guardaron coherencia con el énfasis?' }
+]
 
 onMounted(() => {
   if (store.reunionesValidas.length > 0) {
@@ -28,11 +38,13 @@ const seleccionarReunion = (index) => {
 
   // Parche de seguridad por si es una reunión vieja sin el objeto evaluación
   if (!reunion.programa.evaluacion) {
+    reunion.programa.asistencia = {
+      ...crearAsistenciaBase(),
+      ...(reunion.programa.asistencia || {})
+    }
     reunion.programa.evaluacion = {
-      cumplePrograma: '',
-      cumpleObjetivo: '',
-      contribuyeObjetivos: '',
-      coherenciaEnfasis: ''
+      ...crearEvaluacionBase(),
+      ...(reunion.programa.evaluacion || {})
     }
   }
 
@@ -145,30 +157,88 @@ watch(reunionActivaIndex, (newIndex) => {
           Cuestionario de Evaluación
         </h4>
 
-        <GlassTextarea
-          v-model="reunionSeleccionada.programa.evaluacion.cumplePrograma"
-          label="¿Se cumple el programa?"
-          placeholder="Justifica si se lograron completar las actividades planificadas..."
-          :rows="2"
-        />
-        <GlassTextarea
-          v-model="reunionSeleccionada.programa.evaluacion.cumpleObjetivo"
-          label="¿Se cumple el objetivo de la actividad principal?"
-          placeholder="Detalla si los jóvenes alcanzaron la meta propuesta..."
-          :rows="2"
-        />
-        <GlassTextarea
-          v-model="reunionSeleccionada.programa.evaluacion.contribuyeObjetivos"
-          label="¿Se logra contribuir al desarrollo de los objetivos educativos?"
-          placeholder="Menciona cómo las áreas de crecimiento se vieron reflejadas..."
-          :rows="2"
-        />
-        <GlassTextarea
-          v-model="reunionSeleccionada.programa.evaluacion.coherenciaEnfasis"
-          label="¿Las actividades guardaron coherencia con el énfasis?"
-          placeholder="Explica la relación entre la reunión y el énfasis del ciclo..."
-          :rows="2"
-        />
+        <!-- 1. REGISTRO DE ASISTENCIA -->
+        <div class="space-y-3 pb-4 border-b border-gris-lavanda/20">
+          <h5 class="text-xs font-display font-bold text-jade uppercase tracking-wider">
+            Control de Asistencia
+          </h5>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <GlassInput
+              v-model.number="reunionSeleccionada.programa.asistencia.total"
+              type="number"
+              label="N° de asistentes"
+            />
+            <GlassInput
+              v-model.number="reunionSeleccionada.programa.asistencia.varones"
+              type="number"
+              label="Varones"
+            />
+            <GlassInput
+              v-model.number="reunionSeleccionada.programa.asistencia.mujeres"
+              type="number"
+              label="Mujeres"
+            />
+            <GlassInput
+              v-model.number="reunionSeleccionada.programa.asistencia.ultimaReunion"
+              type="number"
+              label="Asist. última reu."
+            />
+            <GlassInput
+              v-model.number="reunionSeleccionada.programa.asistencia.nuevos"
+              type="number"
+              label="Nuevos"
+            />
+            <GlassInput
+              v-model.number="reunionSeleccionada.programa.asistencia.dirigentes"
+              type="number"
+              label="N° de dirigentes"
+            />
+          </div>
+        </div>
+
+        <!-- 2. PREGUNTAS DE OPCIÓN ÚNICA (SÍ / NO / PARCIAL) -->
+        <div class="space-y-4">
+          <div
+            v-for="pregunta in PREGUNTAS_EVALUACION"
+            :key="pregunta.key"
+            class="space-y-2"
+          >
+            <p class="text-xs font-display font-bold text-morado uppercase tracking-wider">
+              {{ pregunta.label }}
+            </p>
+            <div class="flex flex-wrap items-center gap-6 pt-1">
+              <label
+                v-for="opcion in OPCIONES_EVALUACION"
+                :key="opcion"
+                class="inline-flex items-center gap-2 text-sm cursor-pointer select-none transition-colors"
+                :class="
+                  reunionSeleccionada.programa.evaluacion[pregunta.key] === opcion
+                    ? 'text-jade font-bold'
+                    : 'text-slate-700 dark:text-slate-200 hover:text-morado dark:hover:text-white'
+                "
+              >
+                <input
+                  type="radio"
+                  :name="`${reunionSeleccionada.fecha}-${pregunta.key}`"
+                  :value="opcion"
+                  v-model="reunionSeleccionada.programa.evaluacion[pregunta.key]"
+                  class="w-4 h-4 accent-jade cursor-pointer"
+                />
+                <span>{{ opcion }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. EVALUACIÓN NARRATIVA DE LA REUNIÓN -->
+        <div class="pt-2 border-t border-gris-lavanda/20">
+          <GlassTextarea
+            v-model="reunionSeleccionada.programa.evaluacion.narrativa"
+            label="Evaluación"
+            placeholder="Haz una evaluación de tu reunión contando todo lo que ocurrió..."
+            :rows="5"
+          />
+        </div>
       </div>
     </div>
   </div>
