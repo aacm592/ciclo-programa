@@ -30,7 +30,7 @@ const crearAccionExportar = () => ({
   opciones: [
     {
       label: 'Como PDF',
-      run: ({ exportarPDF }) => exportarPDF()
+      run: ({ abrirModalPDF }) => abrirModalPDF()
     },
     {
       label: 'Como Excel',

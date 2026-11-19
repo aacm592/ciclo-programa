@@ -9,6 +9,7 @@ import GlassCard from './components/common/GlassCard.vue'
 import GlassButton from './components/common/GlassButton.vue'
 import AppNavbar from './components/AppNavbar.vue'
 import VistaImpresion from './components/visualizacion/VistaImpresion.vue'
+import ModalExportarPDF from './components/shared/ModalExportarPDF.vue'
 
 const store = useCicloStore()
 const { isDarkMode, toggleTheme } = useTheme()
@@ -16,6 +17,34 @@ const { exportarPDF, exportarConCuadernillo } = useExportarPDF()
 const exportarExcel = useExportarExcel()
 
 const menuAbierto = ref(null)
+const modalPdfAbierto = ref(false)
+const exportandoPdf = ref(false)
+
+const abrirModalPDF = () => {
+  if (!store.cronograma || store.cronograma.length === 0) {
+    alert('Primero debes generar el cronograma en el Módulo B antes de exportar el documento.')
+    return
+  }
+  modalPdfAbierto.value = true
+}
+
+const manejarExportarSolo = () => {
+  exportarPDF()
+  modalPdfAbierto.value = false
+}
+
+const manejarExportarFusionado = async ({ archivo, paginaInicio, cantidadEliminar }) => {
+  exportandoPdf.value = true
+  try {
+    await exportarConCuadernillo(archivo, paginaInicio, cantidadEliminar)
+    modalPdfAbierto.value = false
+  } catch (err) {
+    console.error('[ModalExportarPDF] Error al fusionar:', err)
+    alert('No se pudo fusionar el PDF. Verifica que el archivo no esté protegido con contraseña.')
+  } finally {
+    exportandoPdf.value = false
+  }
+}
 const toggleMenu = (label) => { menuAbierto.value = menuAbierto.value === label ? null : label }
 
 const vista = computed(() => vistas[store.vistaActual] ?? vistas.landing)
@@ -27,7 +56,8 @@ const fondo = computed(() =>
     : { backgroundColor: '#f8fafc', backgroundImage: 'url(./bg-light.jpeg)' },
 )
 
-const ejecutar = (accion) => accion.run({ store, exportarPDF, exportarConCuadernillo, exportarExcel })
+const ejecutar = (accion) =>
+  accion.run({ store, exportarPDF, exportarConCuadernillo, abrirModalPDF, exportarExcel })
 </script>
 
 <template>
@@ -97,4 +127,11 @@ const ejecutar = (accion) => accion.run({ store, exportarPDF, exportarConCuadern
   <div class="print-only">
     <VistaImpresion />
   </div>
+  <ModalExportarPDF
+    :show="modalPdfAbierto"
+    :cargando="exportandoPdf"
+    @cerrar="modalPdfAbierto = false"
+    @exportar-solo="manejarExportarSolo"
+    @exportar-fusionado="manejarExportarFusionado"
+  />
 </template>
