@@ -1,4 +1,6 @@
 import { useCicloStore } from '../stores/cicloStore'
+import { jsPDF } from 'jspdf'
+import { generarModuloA } from '../utils/pdfBuilders'
 
 /**
  * Composable que proporciona la función para imprimir o exportar la planificación en PDF
@@ -19,12 +21,16 @@ export function useExportarPDF() {
       return false
     }
 
-    if (typeof window === 'undefined' || typeof window.print !== 'function') {
-      console.error('[useExportarPDF] El entorno actual no soporta la función window.print')
-      return false
-    }
+    const doc = new jsPDF({
+      orientation: 'landscape',
+      unit: 'mm',
+      format: 'letter'
+    })
 
-    window.print()
+    generarModuloA(doc, store)
+
+    const unidad = store.encabezado.tropa || 'Unidad'
+    doc.save(`Ciclo_Programa_${unidad}_C${store.encabezado.cicloNumero}.pdf`)
     return true
   }
 }
