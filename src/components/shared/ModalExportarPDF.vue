@@ -11,8 +11,8 @@ const props = defineProps({
 const emit = defineEmits(['cerrar', 'exportar-solo', 'exportar-fusionado'])
 
 const archivoPdf = ref(null)
-const paginaInicio = ref(6)
-const cantidadEliminar = ref(6)
+const paginaInicio = ref()
+const paginaFin = ref()
 const errorLocal = ref('')
 
 const paso = ref('seleccion') // 'seleccion' | 'cuadernillo'
@@ -43,11 +43,20 @@ const confirmarFusion = () => {
     errorLocal.value = 'Selecciona primero tu Cuadernillo IM Nivel II en PDF.'
     return
   }
+
+  const inicio = Number(paginaInicio.value)
+  const fin = Number(paginaFin.value)
+
+  if (!inicio || !fin || inicio < 1 || fin < inicio) {
+    errorLocal.value = 'El rango no es válido: la página final debe ser mayor o igual a la inicial.'
+    return
+  }
+
   errorLocal.value = ''
   emit('exportar-fusionado', {
     archivo: archivoPdf.value,
-    paginaInicio: Number(paginaInicio.value) || 1,
-    cantidadEliminar: Number(cantidadEliminar.value) || 0
+    paginaInicio: inicio,
+    cantidadEliminar: fin - inicio + 1
   })
 }
 </script>
@@ -140,14 +149,14 @@ const confirmarFusion = () => {
             <GlassInput
               v-model="paginaInicio"
               type="number"
-              label="Página de inicio"
-              placeholder="Ej. 6"
+              label="Desde página"
+              placeholder="Ej. 11"
             />
             <GlassInput
-              v-model="cantidadEliminar"
+              v-model="paginaFin"
               type="number"
-              label="Páginas a reemplazar"
-              placeholder="Ej. 6"
+              label="Hasta página"
+              placeholder="Ej. 19"
             />
           </div>
 
