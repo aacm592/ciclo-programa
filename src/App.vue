@@ -12,7 +12,7 @@ import VistaImpresion from './components/visualizacion/VistaImpresion.vue'
 
 const store = useCicloStore()
 const { isDarkMode, toggleTheme } = useTheme()
-const exportarPDF = useExportarPDF()
+const { exportarPDF, exportarConCuadernillo } = useExportarPDF()
 const exportarExcel = useExportarExcel()
 
 const menuAbierto = ref(null)
@@ -27,7 +27,7 @@ const fondo = computed(() =>
     : { backgroundColor: '#f8fafc', backgroundImage: 'url(./bg-light.jpeg)' },
 )
 
-const ejecutar = (accion) => accion.run({ store, exportarPDF, exportarExcel })
+const ejecutar = (accion) => accion.run({ store, exportarPDF, exportarConCuadernillo, exportarExcel })
 </script>
 
 <template>
