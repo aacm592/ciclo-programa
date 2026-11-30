@@ -1,19 +1,28 @@
 import autoTable from 'jspdf-autotable'
 
+const COLOR_CUADERNILLO = [128, 53, 13] // #80350D
+const TEXTO_BLANCO = [255, 255, 255]
+
+const CELDA_CABECERA = {
+  fontStyle: 'bold',
+  fillColor: COLOR_CUADERNILLO,
+  textColor: TEXTO_BLANCO
+}
+
 export const ESTILO_BASE_ASB = {
   theme: 'grid',
   styles: {
     font: 'helvetica',
     fontSize: 9,
     textColor: [0, 0, 0],
-    lineColor: [0, 0, 0],
+    lineColor: COLOR_CUADERNILLO,
     lineWidth: 0.25,
     cellPadding: 2.5,
     valign: 'top'
   },
   headStyles: {
-    fillColor: [235, 235, 235],
-    textColor: [0, 0, 0],
+    fillColor: COLOR_CUADERNILLO,
+    textColor: TEXTO_BLANCO,
     fontStyle: 'bold',
     halign: 'center'
   }
@@ -41,19 +50,19 @@ export function dibujarEncabezadoASB(doc, encabezado, startY = 14) {
     startY,
     body: [
       [
-        { content: 'Distrito:', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+        { content: 'Distrito:', styles: { ...CELDA_CABECERA } },
         { content: encabezado.distrito || '', colSpan: 2 },
-        { content: 'Grupo:', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+        { content: 'Grupo:', styles: { ...CELDA_CABECERA } },
         { content: encabezado.grupo || '', colSpan: 4 }
       ],
       [
-        { content: 'Unidad:', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+        { content: 'Unidad:', styles: { ...CELDA_CABECERA } },
         encabezado.tropa || '',
-        { content: 'Ciclo N°:', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+        { content: 'Ciclo N°:', styles: { ...CELDA_CABECERA } },
         String(encabezado.cicloNumero ?? ''),
-        { content: 'Inicio de Ciclo:', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+        { content: 'Inicio de Ciclo:', styles: { ...CELDA_CABECERA } },
         formatearFecha(encabezado.fechaInicio),
-        { content: 'Fin de Ciclo:', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+        { content: 'Fin de Ciclo:', styles: { ...CELDA_CABECERA } },
         formatearFecha(encabezado.fechaFin)
       ]
     ]
@@ -82,22 +91,22 @@ export function generarModuloA(doc, store) {
     },
     body: [
       [
-        { content: 'DIAGNÓSTICO', styles: { fontStyle: 'bold', halign: 'center', fillColor: [235, 235, 235] } },
-        { content: 'ÉNFASIS', styles: { fontStyle: 'bold', halign: 'center', fillColor: [235, 235, 235] } }
+        { content: 'DIAGNÓSTICO', styles: { fontStyle: 'bold', halign: 'center', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } },
+        { content: 'ÉNFASIS', styles: { fontStyle: 'bold', halign: 'center', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } }
       ],
       [
         { content: diagnosticoTexto || ' ', styles: { minCellHeight: 45 } },
         { content: enfasisTexto || ' ', styles: { minCellHeight: 45 } }
       ],
       [
-        { content: 'Selección de Actividades', colSpan: 2, styles: { fontStyle: 'bold', fillColor: [235, 235, 235] } }
+        { content: 'Selección de Actividades', colSpan: 2, styles: { fontStyle: 'bold', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } }
       ],
       [
-        { content: 'Juego democrático', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+        { content: 'Juego democrático', styles: { ...CELDA_CABECERA } },
         { content: store.juegoDemocratico || '' }
       ],
       [
-        { content: 'Actividades Seleccionadas', colSpan: 2, styles: { fontStyle: 'bold', fillColor: [235, 235, 235] } }
+        { content: 'Actividades Seleccionadas', colSpan: 2, styles: { fontStyle: 'bold', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } }
       ],
       [
         { content: actividadesTexto || ' ', colSpan: 2, styles: { minCellHeight: 14 } }
@@ -128,11 +137,11 @@ export function generarModuloB(doc, store) {
   const filas = []
 
   grupos.forEach((grupo) => {
-    const filaFechas = [{ content: '', styles: { fillColor: [245, 245, 245] } }]
+    const filaFechas = [{ content: '', styles: { fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } }]
     const filaActividades = [
       {
         content: grupo.mes.slice(0, 3),
-        styles: { fontStyle: 'bold', halign: 'center', valign: 'middle', fillColor: [235, 235, 235] }
+        styles: { fontStyle: 'bold', halign: 'center', valign: 'middle', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO }
       }
     ]
 
@@ -141,7 +150,7 @@ export function generarModuloB(doc, store) {
       if (s) {
         filaFechas.push({
           content: s.fecha,
-          styles: { fontStyle: 'bold', halign: 'center', fillColor: [245, 245, 245] }
+          styles: { fontStyle: 'bold', halign: 'center', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO }
         })
         filaActividades.push({
           content: s.cancelado ? (s.motivoCancelacion || 'Cancelado') : (s.actividad || ''),
@@ -151,7 +160,7 @@ export function generarModuloB(doc, store) {
           }
         })
       } else {
-        filaFechas.push({ content: '', styles: { fillColor: [245, 245, 245] } })
+        filaFechas.push({ content: '', styles: { fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } })
         filaActividades.push({ content: '', styles: { minCellHeight: 16 } })
       }
     }
@@ -209,21 +218,21 @@ export function generarModuloC(doc, store) {
       startY: 15,
       body: [
         [
-          { content: 'Grupo', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+          { content: 'Grupo', styles: { ...CELDA_CABECERA } },
           store.encabezado.grupo || '',
-          { content: 'Unidad', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+          { content: 'Unidad', styles: { ...CELDA_CABECERA } },
           store.encabezado.tropa || '',
-          { content: 'Fecha', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+          { content: 'Fecha', styles: { ...CELDA_CABECERA } },
           reunion.fecha || '',
-          { content: 'N° de reunión', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+          { content: 'N° de reunión', styles: { ...CELDA_CABECERA } },
           String(index + 1)
         ],
         [
-          { content: 'Responsables', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+          { content: 'Responsables', styles: { ...CELDA_CABECERA } },
           { content: formatearResponsables(prog), colSpan: 7 }
         ],
         [
-          { content: 'Objetivo de la reunión', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+          { content: 'Objetivo de la reunión', styles: { ...CELDA_CABECERA } },
           { content: prog.objetivo || '', colSpan: 7 }
         ]
       ]
@@ -240,7 +249,7 @@ export function generarModuloC(doc, store) {
     ])
 
     filasHorario.push([
-      { content: 'Nota:', styles: { fontStyle: 'bold', fillColor: [245, 245, 245] } },
+      { content: 'Nota:', styles: { ...CELDA_CABECERA } },
       { content: prog.nota || '', colSpan: 5 }
     ])
 
@@ -278,46 +287,46 @@ export function generarModuloC(doc, store) {
           {
             content: 'Contribuye al logro de los siguientes objetivos educativos',
             colSpan: 5,
-            styles: { fontStyle: 'bold', fillColor: [235, 235, 235] }
+            styles: { fontStyle: 'bold', fillColor: [0, 0, 0], textColor: TEXTO_BLANCO }
           }
         ],
         [
-          { content: 'Infancia Media / Pre Adolescencia / Pioneros / Rovers', styles: { fontStyle: 'bold', halign: 'center', fillColor: [245, 245, 245] } },
-          { content: 'Áreas', styles: { fontStyle: 'bold', halign: 'center', fillColor: [245, 245, 245] } },
-          { content: 'Infancia Tardía / Adolescencia', styles: { fontStyle: 'bold', halign: 'center', fillColor: [245, 245, 245] } },
-          { content: 'Asistencia', colSpan: 2, styles: { fontStyle: 'bold', halign: 'center', fillColor: [245, 245, 245] } }
+          { content: 'Infancia Media / Pre Adolescencia / Pioneros / Rovers', styles: { fontStyle: 'bold', halign: 'center', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } },
+          { content: 'Áreas', styles: { fontStyle: 'bold', halign: 'center', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } },
+          { content: 'Infancia Tardía / Adolescencia', styles: { fontStyle: 'bold', halign: 'center', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } },
+          { content: 'Asistencia', colSpan: 2, styles: { fontStyle: 'bold', halign: 'center', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO } }
         ],
         [
           { content: `1.- ${obj(0).media || ''}`, rowSpan: 2 },
           { content: obj(0).area || '', rowSpan: 2 },
           { content: `1.- ${obj(0).tardia || ''}`, rowSpan: 2 },
-          { content: 'N° de asistentes', styles: { fontStyle: 'bold' } },
+          { content: 'N° de asistentes', styles: { ...CELDA_CABECERA } },
           valNum(asist.total)
         ],
         [
-          { content: 'Varones', styles: { fontStyle: 'bold' } },
+          { content: 'Varones', styles: { ...CELDA_CABECERA } },
           valNum(asist.varones)
         ],
         [
           { content: `2.- ${obj(1).media || ''}`, rowSpan: 2 },
           { content: obj(1).area || '', rowSpan: 2 },
           { content: `2.- ${obj(1).tardia || ''}`, rowSpan: 2 },
-          { content: 'Mujeres', styles: { fontStyle: 'bold' } },
+          { content: 'Mujeres', styles: { ...CELDA_CABECERA } },
           valNum(asist.mujeres)
         ],
         [
-          { content: 'Asistentes última reu.', styles: { fontStyle: 'bold' } },
+          { content: 'Asistentes última reu.', styles: { ...CELDA_CABECERA } },
           valNum(asist.ultimaReunion)
         ],
         [
           { content: `3.- ${obj(2).media || ''}`, rowSpan: 2 },
           { content: obj(2).area || '', rowSpan: 2 },
           { content: `3.- ${obj(2).tardia || ''}`, rowSpan: 2 },
-          { content: 'Nuevos', styles: { fontStyle: 'bold' } },
+          { content: 'Nuevos', styles: { ...CELDA_CABECERA } },
           valNum(asist.nuevos)
         ],
         [
-          { content: 'N° de dirigentes', styles: { fontStyle: 'bold' } },
+          { content: 'N° de dirigentes', styles: { ...CELDA_CABECERA } },
           valNum(asist.dirigentes)
         ]
       ]
@@ -337,11 +346,11 @@ export function generarModuloC(doc, store) {
           {
             content: 'Evaluación de la Reunión',
             colSpan: 3,
-            styles: { fontStyle: 'bold', fillColor: [235, 235, 235] }
+            styles: { fontStyle: 'bold', fillColor: COLOR_CUADERNILLO, textColor: TEXTO_BLANCO }
           }
         ],
         [
-          { content: '¿Se cumplió el programa?', styles: { fontStyle: 'bold' } },
+          { content: '¿Se cumplió el programa?', styles: { ...CELDA_CABECERA } },
           evalR.cumplePrograma || 'Si / No / Parcial',
           {
             content: `Evaluación:\n${evalR.narrativa || ''}`,
@@ -349,15 +358,15 @@ export function generarModuloC(doc, store) {
           }
         ],
         [
-          { content: '¿Se cumplió el objetivo de la actividad principal?', styles: { fontStyle: 'bold' } },
+          { content: '¿Se cumplió el objetivo de la actividad principal?', styles: { ...CELDA_CABECERA } },
           evalR.cumpleObjetivo || 'Si / No / Parcial'
         ],
         [
-          { content: '¿Se logró contribuir al desarrollo de los objetivos?', styles: { fontStyle: 'bold' } },
+          { content: '¿Se logró contribuir al desarrollo de los objetivos?', styles: { ...CELDA_CABECERA } },
           evalR.contribuyeObjetivos || 'Si / No / Parcial'
         ],
         [
-          { content: '¿Las actividades guardaron coherencia con el énfasis?', styles: { fontStyle: 'bold' } },
+          { content: '¿Las actividades guardaron coherencia con el énfasis?', styles: { ...CELDA_CABECERA } },
           evalR.coherenciaEnfasis || 'Si / No / Parcial'
         ]
       ]
