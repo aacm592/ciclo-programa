@@ -54,8 +54,8 @@ const emit = defineEmits(['toggleTheme'])
       <!-- BURBUJA / INDICADOR DESLIZANTE -->
       <div
         v-if="activeIndex !== -1"
-        class="absolute top-1.5 bottom-1.5 rounded-full transition-all duration-300 ease-out shadow-sm"
-        :style="{ left: `calc(${activeIndex * 33.33}% + 6px)`, width: 'calc(33.33% - 8px)' }"
+        class="absolute inset-y-0 left-0 w-1/3 rounded-full transition-all duration-300 ease-out shadow-sm"
+        :style="{ transform: `translateX(${activeIndex * 100}%)` }"
         :class="isDarkMode ? 'bg-white/20 border border-white/20 shadow-sm' : 'bg-morado shadow-sm'"
       ></div>
 

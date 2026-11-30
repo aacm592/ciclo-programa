@@ -6,10 +6,10 @@ defineProps({ show: Boolean })
 defineEmits(['seleccionar', 'cancelar'])
 
 const estilosRama = {
-  lobatos:     'border-amber-400/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 hover:border-amber-400',
-  exploradores:'border-blue-400/50 bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-300 hover:border-blue-400',
-  pioneros:    'border-rose-400/50 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 hover:border-rose-400',
-  rovers:      'border-emerald-400/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 hover:border-emerald-400',
+  lobatos:     'hover:border-amber-400 hover:bg-amber-500/25 hover:text-amber-800 dark:hover:text-amber-200 hover:shadow-amber-500/30',
+  exploradores:'hover:border-blue-400 hover:bg-blue-500/25 hover:text-blue-800 dark:hover:text-blue-200 hover:shadow-blue-500/30',
+  pioneros:    'hover:border-rose-400 hover:bg-rose-500/25 hover:text-rose-800 dark:hover:text-rose-200 hover:shadow-rose-500/30',
+  rovers:      'hover:border-emerald-400 hover:bg-emerald-500/25 hover:text-emerald-800 dark:hover:text-emerald-200 hover:shadow-emerald-500/30',
 }
 </script>
 
@@ -29,8 +29,9 @@ const estilosRama = {
             type="button"
             @click="$emit('seleccionar', r.id)"
             :class="[
-              'p-3.5 rounded-2xl border font-bold text-sm text-center transition-all cursor-pointer shadow-sm active:scale-[0.98]',
-              estilosRama[r.id] || 'border-slate-300 text-slate-700 dark:text-slate-200'
+              'p-3.5 rounded-full border border-slate-500/30 bg-slate-500/10 text-slate-700 dark:text-slate-200 font-bold text-sm text-center transition-all cursor-pointer shadow-sm active:scale-[0.98]',
+              'hover:bg-linear-to-t hover:from-white/55 hover:via-transparent hover:to-black/5 dark:hover:from-white/35 hover:shadow-md hover:inset-shadow-[0_1px_1px_#ffffff80,0_-2px_2px_#ffffffbf]',
+              estilosRama[r.id]
             ]"
           >{{ r.nombre }}</button>
         </div>
