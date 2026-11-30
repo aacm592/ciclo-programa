@@ -1,7 +1,7 @@
 <script setup>
-import iconoCrearCiclo from '../assets/crear-ciclo.svg?raw'
 import iconoEditarCiclo from '../assets/editar-ciclo.svg?raw'
 import { useLandingMenu } from '../composables/useLandingMenu'
+import IconArchivoAgregar from './common/IconArchivoAgregar.vue'
 import ModalAviso from './shared/ModalAviso.vue'
 import ModalRama from './shared/ModalRama.vue'
 
@@ -42,9 +42,7 @@ const PILDORAS = [
           class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition-all text-sm md:text-base font-semibold flex items-center justify-between cursor-pointer group"
         >
           Crear nuevo ciclo
-          <span aria-hidden="true" class="size-5 shrink-0 [&>svg]:size-full group-hover:translate-x-1 transition-transform"
-            v-html="iconoCrearCiclo"
-          ></span>
+          <IconArchivoAgregar class="size-5 shrink-0 group-hover:translate-x-1 transition-transform" />
         </button>
         <button @click="intentarEditarCiclo"
           class="px-6 py-4 rounded-2xl bg-black/30 hover:bg-black/50 border border-white/10 transition-all text-sm md:text-base font-semibold text-gray-200 flex items-center justify-between cursor-pointer group"

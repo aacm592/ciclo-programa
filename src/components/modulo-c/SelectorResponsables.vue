@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useCicloStore } from '../../stores/cicloStore'
+import IconChevronDown from '../common/IconChevronDown.vue'
 
 const props = defineProps({
   modelValue: { type: Array, required: true }
@@ -32,9 +33,7 @@ const responsables = computed({
       <span class="truncate pr-4 font-semibold text-jade">
         {{ responsables.length > 0 ? responsables.join(', ') : 'Selecciona dirigente(s)...' }}
       </span>
-      <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-      </svg>
+      <IconChevronDown class="text-slate-400 shrink-0" />
     </button>
 
     <!-- Menú desplegable flotante con checkboxes -->

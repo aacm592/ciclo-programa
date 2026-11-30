@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import GlassButton from '../common/GlassButton.vue'
 import GlassInput from '../common/GlassInput.vue'
+import IconArchivoAgregar from '../common/IconArchivoAgregar.vue'
 
 const props = defineProps({
   show: Boolean,
@@ -115,22 +116,10 @@ const confirmarFusion = () => {
                 : 'border-slate-300 dark:border-slate-600 bg-slate-100/70 dark:bg-slate-800/50 hover:border-morado dark:hover:border-indigo-400'
             "
           >
-            <!-- Ícono archivo con flecha arriba -->
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="w-7 h-7"
+            <IconArchivoAgregar
+              class="size-7 [&>svg]:[stroke-width:1.8]"
               :class="archivoPdf ? 'text-jade' : 'text-morado dark:text-indigo-300'"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="1.8"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              />
-            </svg>
+            />
 
             <span class="text-xs font-display font-bold text-slate-700 dark:text-slate-200 break-all">
               {{ archivoPdf ? archivoPdf.name : 'Seleccionar cuadernillo en formato PDF' }}
