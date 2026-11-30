@@ -287,7 +287,7 @@ export function generarModuloC(doc, store) {
           {
             content: 'Contribuye al logro de los siguientes objetivos educativos',
             colSpan: 5,
-            styles: { fontStyle: 'bold', fillColor: [0, 0, 0], textColor: TEXTO_BLANCO }
+            styles: { fontStyle: 'bold', halign: 'center' }
           }
         ],
         [

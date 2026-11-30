@@ -30,7 +30,7 @@ const estilosRama = {
             @click="$emit('seleccionar', r.id)"
             :class="[
               'p-3.5 rounded-full border border-slate-500/30 bg-slate-500/10 text-slate-700 dark:text-slate-200 font-bold text-sm text-center transition-all cursor-pointer shadow-sm active:scale-[0.98]',
-              'hover:bg-linear-to-t hover:from-white/55 hover:via-transparent hover:to-black/5 dark:hover:from-white/35 hover:shadow-md hover:inset-shadow-[0_1px_1px_#ffffff80,0_-2px_2px_#ffffffbf]',
+              'hover:shadow-md hover:inset-shadow-xs hover:inset-shadow-white/50',
               estilosRama[r.id]
             ]"
           >{{ r.nombre }}</button>
