@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue'
+import letrasKairos from '../assets/letras.svg?raw'
+import iconoModoClaro from '../assets/modo-claro.svg?raw'
+import iconoModoOscuro from '../assets/modo-oscuro.svg?raw'
 import { useCicloStore } from '../stores/cicloStore'
 import { useTheme } from '../composables/useTheme'
 import { useModalAviso } from '../composables/useModalAviso'
@@ -26,6 +29,12 @@ const navegarA = (vista) => {
 }
 
 const activeIndex = computed(() => BOTONES_NAV.findIndex((b) => b.activoEn.includes(store.vistaActual)))
+const claseBotonIcono = computed(() => [
+  'p-2.5 rounded-full border transition-all cursor-pointer flex items-center justify-center',
+  isDarkMode.value
+    ? 'bg-white/10 hover:bg-white/20 border-white/10 text-white'
+    : 'bg-morado/10 hover:bg-morado/20 border-gris-lavanda/30 text-morado'
+])
 </script>
 
 <template>
@@ -42,26 +51,30 @@ const activeIndex = computed(() => BOTONES_NAV.findIndex((b) => b.activoEn.inclu
       <!-- BOTÓN HOME -->
       <button
         @click="navegarA('landing')"
-        :class="['p-2.5 rounded-full border transition-all cursor-pointer flex items-center justify-center',
-          isDarkMode ? 'bg-white/10 hover:bg-white/20 border-white/10 text-white' : 'bg-morado/10 hover:bg-morado/20 border-gris-lavanda/30 text-morado']"
+        :class="claseBotonIcono"
         title="Ir al inicio"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
         </svg>
       </button>
-      <div class="cursor-pointer flex flex-col items-start" @click="navegarA('landing')">
-        <h1 :class="['font-display font-black text-2xl tracking-tight transition-colors', isDarkMode ? 'text-white drop-shadow-md' : 'text-morado']">Kairos</h1>
-        <p  :class="['font-sans text-[10px] font-bold uppercase tracking-wider transition-colors', isDarkMode ? 'text-jade' : 'text-morado']">Planificación</p>
-      </div>
+      <h1 class="transition-colors" :class="isDarkMode ? 'text-white drop-shadow-md' : 'text-morado'">
+        <button
+          type="button"
+          class="block w-24 cursor-pointer [&>svg]:h-auto [&>svg]:w-full"
+          aria-label="Kairos"
+          @click="navegarA('landing')"
+          v-html="letrasKairos"
+        ></button>
+      </h1>
       <!-- BOTÓN DARK/LIGHT MODE -->
       <button
         @click="toggleTheme"
-        :class="['p-2.5 rounded-full border transition-all cursor-pointer flex items-center justify-center shadow-inner',
-          isDarkMode ? 'bg-white/10 hover:bg-white/20 border-white/10 text-white' : 'bg-morado/10 hover:bg-morado/20 border-gris-lavanda/30 text-morado']"
+        :class="claseBotonIcono"
+        :aria-label="isDarkMode ? 'Activar modo claro' : 'Activar modo oscuro'"
         title="Cambiar tema"
       >
-        {{ isDarkMode ? '☀️' : '🌙' }}
+        <span aria-hidden="true" class="w-4 h-4 [&>svg]:size-full" v-html="isDarkMode ? iconoModoClaro : iconoModoOscuro"></span>
       </button>
     </div>
 
