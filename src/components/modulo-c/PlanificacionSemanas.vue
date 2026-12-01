@@ -10,7 +10,6 @@ import ObjetivoEducativoCard from './ObjetivoEducativoCard.vue'
 const store = useCicloStore()
 const indiceElegido = ref(0)
 
-// Filtrar solo las reuniones que no han sido canceladas
 const reuniones = computed(() => store.reunionesValidas)
 
 // Prevenir errores si se cancela una reunión y el índice queda fuera de rango
@@ -43,7 +42,7 @@ const reunion = computed(() => reuniones.value[indiceActivo.value] ?? null)
     </nav>
 
     <!-- Formularios de la reunión activa -->
-    <div class="semanas__reunion" :key="reunion.fecha">
+    <div class="semanas__reunion animate-fade-in" :key="reunion.fecha">
       
       <!-- Cabecera -->
       <div class="semanas__cabecera">
@@ -112,12 +111,6 @@ const reunion = computed(() => reuniones.value[indiceActivo.value] ?? null)
 /* --- Contenido de la reunión --- */
 .semanas__reunion {
   @apply flex flex-col gap-8;
-  animation: aparecer 0.3s ease-in-out;
-}
-
-@keyframes aparecer {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .semanas__cabecera {

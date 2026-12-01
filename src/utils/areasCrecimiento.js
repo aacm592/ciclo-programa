@@ -56,33 +56,16 @@ export const areasCrecimiento = Object.freeze([
 ])
 
 /**
- * Crea una estructura base vacía por cada área de crecimiento.
- * @returns {Record<string, { media: string[], tardia: string[] }>}
- */
-export const crearEstructuraAreaVacia = () => {
-  const estructura = {}
-  for (const area of areasCrecimiento) {
-    estructura[area] = { media: [], tardia: [] }
-  }
-  return estructura
-}
-
-/**
  * Parsea un archivo de texto plano con formato "Área | Etapa | Objetivo"
  * a una estructura de datos categorizada por área y etapa.
  *
- * @param {string} [textoPlano=''] Contenido crudo del archivo de texto
+ * @param {string} textoPlano Contenido crudo del archivo de texto
  * @returns {Record<string, { media: string[], tardia: string[] }>}
  */
-export const parsearTextoAObjetivos = (textoPlano = '') => {
-  const areaObj = crearEstructuraAreaVacia()
-  if (!textoPlano || typeof textoPlano !== 'string') {
-    return areaObj
-  }
+const parsearTextoAObjetivos = (textoPlano) => {
+  const areaObj = Object.fromEntries(areasCrecimiento.map((area) => [area, { media: [], tardia: [] }]))
 
-  const lineas = textoPlano.split(/\r?\n/)
-
-  for (const linea of lineas) {
+  for (const linea of textoPlano.split(/\r?\n/)) {
     const lineaLimpia = linea.trim()
     if (!lineaLimpia || lineaLimpia.startsWith('#')) continue
 
@@ -91,10 +74,10 @@ export const parsearTextoAObjetivos = (textoPlano = '') => {
 
     const [areaRaw, etapaRaw, ...resto] = partes
     const objetivo = resto.join('|').trim()
-    const area = areaRaw?.trim()
-    const etapa = etapaRaw?.trim().toLowerCase()
+    const area = areaRaw.trim()
+    const etapa = etapaRaw.trim().toLowerCase()
 
-    if (area && areaObj[area] && (etapa === 'media' || etapa === 'tardia') && objetivo) {
+    if (areaObj[area] && (etapa === 'media' || etapa === 'tardia') && objetivo) {
       areaObj[area][etapa].push(objetivo)
     }
   }
@@ -107,9 +90,7 @@ export const parsearTextoAObjetivos = (textoPlano = '') => {
  * @param {string} id - Identificador de la rama ('lobatos', 'exploradores', etc.)
  * @returns {object} Metadatos de la rama encontrada o Lobatos por defecto
  */
-export const obtenerRamaPorId = (id) => {
-  return RAMAS.find((r) => r.id === id) ?? RAMAS[0]
-}
+export const obtenerRamaPorId = (id) => RAMAS.find((r) => r.id === id) ?? RAMAS[0]
 
 /**
  * Consolidación de objetivos educativos para las 4 ramas del escultismo.

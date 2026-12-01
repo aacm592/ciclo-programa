@@ -3,25 +3,23 @@ import { ref, computed } from 'vue'
 import { useCicloStore } from './stores/cicloStore'
 import { useTheme } from './composables/useTheme'
 import { useExportarPDF } from './composables/useExportarPDF'
-import { useExportarExcel } from './composables/useExportarExcel'
+import { exportarExcel } from './utils/exportarExcel'
 import { vistas } from './config/vistas'
 import GlassCard from './components/common/GlassCard.vue'
 import GlassButton from './components/common/GlassButton.vue'
 import AppNavbar from './components/AppNavbar.vue'
-import VistaImpresion from './components/visualizacion/VistaImpresion.vue'
 import ModalExportarPDF from './components/shared/ModalExportarPDF.vue'
 
 const store = useCicloStore()
-const { isDarkMode, toggleTheme } = useTheme()
+const { isDarkMode } = useTheme()
 const { exportarPDF, exportarConCuadernillo } = useExportarPDF()
-const exportarExcel = useExportarExcel()
 
 const menuAbierto = ref(null)
 const modalPdfAbierto = ref(false)
 const exportandoPdf = ref(false)
 
 const abrirModalPDF = () => {
-  if (!store.cronograma || store.cronograma.length === 0) {
+  if (!store.cronograma.length) {
     alert('Primero debes generar el cronograma en el Módulo B antes de exportar el documento.')
     return
   }
@@ -45,28 +43,32 @@ const manejarExportarFusionado = async ({ archivo, paginaInicio, cantidadElimina
     exportandoPdf.value = false
   }
 }
-const toggleMenu = (label) => { menuAbierto.value = menuAbierto.value === label ? null : label }
+
+const toggleMenu = (label) => {
+  menuAbierto.value = menuAbierto.value === label ? null : label
+}
 
 const vista = computed(() => vistas[store.vistaActual] ?? vistas.landing)
-const propsVista = computed(() => (vista.value.pasaTema ? { isDarkMode: isDarkMode.value } : {}))
 
 const fondo = computed(() =>
   isDarkMode.value
     ? { backgroundImage: 'url(./bg-landing.jpeg)' }
-    : { backgroundColor: '#f8fafc', backgroundImage: 'url(./bg-light.jpeg)' },
+    : { backgroundColor: '#f8fafc', backgroundImage: 'url(./bg-light.jpeg)' }
 )
 
-const ejecutar = (accion) =>
-  accion.run({ store, exportarPDF, exportarConCuadernillo, abrirModalPDF, exportarExcel })
+const ejecutar = (accion) => {
+  menuAbierto.value = null
+  accion.run({ store, abrirModalPDF, exportarExcel })
+}
 </script>
 
 <template>
   <div
-    class="no-print min-h-screen bg-cover bg-center bg-fixed transition-colors duration-500 p-6 md:p-10"
+    class="min-h-screen bg-cover bg-center bg-fixed transition-colors duration-500 p-6 md:p-10"
     :style="fondo"
   >
     <div class="max-w-6xl mx-auto space-y-8">
-      <AppNavbar :is-dark-mode="isDarkMode" @toggle-theme="toggleTheme" />
+      <AppNavbar />
 
       <transition name="fade-slide" mode="out-in">
         <div :key="store.vistaActual">
@@ -78,17 +80,10 @@ const ejecutar = (accion) =>
             <template #header-actions>
               <div class="flex gap-3">
                 <template v-for="accion in vista.acciones" :key="accion.label">
-                  
-                  <!-- Botón Estándar -->
-                  <GlassButton
-                    v-if="!accion.dropdown"
-                    :variant="accion.variant"
-                    @click="ejecutar(accion)"
-                  >
+                  <GlassButton v-if="!accion.opciones" :variant="accion.variant" @click="ejecutar(accion)">
                     {{ accion.label }}
                   </GlassButton>
 
-                  <!-- Botón Desplegable -->
                   <div v-else class="relative">
                     <GlassButton :variant="accion.variant" @click="toggleMenu(accion.label)">
                       {{ accion.label }} ▾
@@ -97,11 +92,12 @@ const ejecutar = (accion) =>
                     <div
                       v-if="menuAbierto === accion.label"
                       @mouseleave="menuAbierto = null"
-                        class="absolute right-0 mt-2 w-48 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-xl shadow-lg border border-gris-lavanda/30 dark:border-white/10 z-50 overflow-hidden flex flex-col"                    >
+                      class="absolute right-0 mt-2 w-48 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-xl shadow-lg border border-gris-lavanda/30 dark:border-white/10 z-50 overflow-hidden flex flex-col"
+                    >
                       <button
                         v-for="opcion in accion.opciones"
                         :key="opcion.label"
-                        @click="ejecutar(opcion); menuAbierto = null"
+                        @click="ejecutar(opcion)"
                         class="text-left px-4 py-3 text-sm font-bold hover:bg-slate-100 dark:hover:bg-white/10 transition-colors border-b last:border-b-0 border-gris-lavanda/10 dark:border-white/5"
                         :class="opcion.colorClass || 'text-morado dark:text-white'"
                       >
@@ -109,24 +105,19 @@ const ejecutar = (accion) =>
                       </button>
                     </div>
                   </div>
-
                 </template>
               </div>
             </template>
           </GlassCard>
 
           <div v-else :class="vista.wrapperClass">
-            <component :is="vista.component" v-bind="propsVista" />
+            <component :is="vista.component" />
           </div>
         </div>
       </transition>
     </div>
   </div>
 
-  <!-- Solo se procesa para el PDF -->
-  <div class="print-only">
-    <VistaImpresion />
-  </div>
   <ModalExportarPDF
     :show="modalPdfAbierto"
     :cargando="exportandoPdf"

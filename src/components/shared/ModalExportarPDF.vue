@@ -48,8 +48,8 @@ const confirmarFusion = () => {
   const inicio = Number(paginaInicio.value)
   const fin = Number(paginaFin.value)
 
-  if (!inicio || !fin || inicio < 1 || fin < inicio) {
-    errorLocal.value = 'El rango no es válido: la página final debe ser mayor o igual a la inicial.'
+  if (!Number.isInteger(inicio) || !Number.isInteger(fin) || inicio < 1 || fin < inicio) {
+    errorLocal.value = 'El rango no es válido: ingresa números enteros donde la página final sea mayor o igual a la inicial.'
     return
   }
 

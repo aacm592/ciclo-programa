@@ -1,11 +1,31 @@
 <script setup>
-import { useNavbar, BOTONES_NAV } from '../composables/useNavbar'
+import { computed } from 'vue'
+import { useCicloStore } from '../stores/cicloStore'
+import { useTheme } from '../composables/useTheme'
+import { useModalAviso } from '../composables/useModalAviso'
 import ModalAviso from './shared/ModalAviso.vue'
 
-const { modal, cerrarModal, navegarA, activeIndex } = useNavbar()
+const BOTONES_NAV = [
+  { label: 'Editar Ciclo', vista: 'moduloA', activoEn: ['moduloA', 'moduloB', 'moduloC'] },
+  { label: 'Evaluar Reunión', vista: 'evaluacion', activoEn: ['evaluacion'] },
+  { label: 'Dirigentes', vista: 'dirigentes', activoEn: ['dirigentes'] }
+]
 
-defineProps({ isDarkMode: Boolean })
-const emit = defineEmits(['toggleTheme'])
+const store = useCicloStore()
+const { isDarkMode, toggleTheme } = useTheme()
+const { modal, cerrarModal, verificarRequisitos } = useModalAviso()
+
+const navegarA = (vista) => {
+  // Inicio y dirigentes siempre son accesibles; la planificación exige dirigentes y ciclo
+  const libre = vista === 'landing' || vista === 'dirigentes'
+  if (
+    libre ||
+    verificarRequisitos({ btnLabel: 'Ir a crear ciclo', accion: () => (store.vistaActual = 'landing') })
+  )
+    store.vistaActual = vista
+}
+
+const activeIndex = computed(() => BOTONES_NAV.findIndex((b) => b.activoEn.includes(store.vistaActual)))
 </script>
 
 <template>
@@ -36,13 +56,12 @@ const emit = defineEmits(['toggleTheme'])
       </div>
       <!-- BOTÓN DARK/LIGHT MODE -->
       <button
-        @click="emit('toggleTheme')"
+        @click="toggleTheme"
         :class="['p-2.5 rounded-full border transition-all cursor-pointer flex items-center justify-center shadow-inner',
           isDarkMode ? 'bg-white/10 hover:bg-white/20 border-white/10 text-white' : 'bg-morado/10 hover:bg-morado/20 border-gris-lavanda/30 text-morado']"
         title="Cambiar tema"
       >
-        <span v-if="!isDarkMode">🌙</span>
-        <span v-else>☀️</span>
+        {{ isDarkMode ? '☀️' : '🌙' }}
       </button>
     </div>
 
@@ -60,10 +79,10 @@ const emit = defineEmits(['toggleTheme'])
       ></div>
 
       <button
-        v-for="b in BOTONES_NAV" :key="b.vista"
+        v-for="(b, idx) in BOTONES_NAV" :key="b.vista"
         @click="navegarA(b.vista)"
         :class="['relative z-10 px-5 py-2 rounded-full transition-colors duration-200 cursor-pointer text-center',
-          activeIndex === b.idx ? 'text-white font-bold'
+          activeIndex === idx ? 'text-white font-bold'
             : isDarkMode ? 'text-gray-300 hover:text-white' : 'text-morado hover:text-morado/80']"
       >{{ b.label }}</button>
     </div>

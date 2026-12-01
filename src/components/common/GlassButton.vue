@@ -2,7 +2,7 @@
 defineProps({
   variant: {
     type: String,
-    default: 'primary' // primary (jade), secondary (morado), outline
+    default: 'primary' // primary (jade), secondary (morado), outline, ghost
   },
   type: { type: String, default: 'button' }
 })
@@ -19,6 +19,9 @@ defineProps({
         : '',
       variant === 'outline'
         ? 'bg-transparent border-2 border-morado text-morado hover:bg-morado/5'
+        : '',
+      variant === 'ghost'
+        ? 'bg-transparent text-morado dark:text-slate-200 hover:bg-morado/10 dark:hover:bg-white/10'
         : ''
     ]"
   >

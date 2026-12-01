@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { useCicloStore, crearAsistenciaBase, crearEvaluacionBase } from '../../stores/cicloStore'
+import { useCicloStore } from '../../stores/cicloStore'
+import { crearAsistenciaBase, crearEvaluacionBase, formatearFechaCorta } from '../../stores/cicloUtils'
 import GlassInput from '../common/GlassInput.vue'
 import GlassTextarea from '../common/GlassTextarea.vue'
 import IconCalendario from '../common/IconCalendario.vue'
@@ -24,8 +25,7 @@ const PREGUNTAS_EVALUACION = [
 ]
 
 const store = useCicloStore()
-const hoy = new Date()
-const fechaHoy = `${hoy.getDate()}-${hoy.getMonth() + 1}-${hoy.getFullYear().toString().slice(-2)}`
+const fechaHoy = formatearFechaCorta(new Date())
 const indiceHoy = store.reunionesValidas.findIndex((reunion) => reunion.fecha === fechaHoy)
 const indiceElegido = ref(Math.max(0, indiceHoy))
 const indiceActivo = computed(() =>
@@ -236,20 +236,3 @@ watch(
     </div>
   </div>
 </template>
-
-<style scoped>
-.animate-fade-in {
-  animation: fadeIn 0.3s ease-in-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-</style>

@@ -3,7 +3,7 @@ export const CLAVE_DIRIGENTES = 'scout_dirigentes'
 export const RAMA_DEFAULT = 'lobatos'
 export const MIN_FILAS = 3
 
-export const MESES = Object.freeze([
+const MESES = [
   'ENERO',
   'FEBRERO',
   'MARZO',
@@ -16,9 +16,27 @@ export const MESES = Object.freeze([
   'OCTUBRE',
   'NOVIEMBRE',
   'DICIEMBRE'
-])
+]
 
 export const generarId = () => Date.now() + Math.floor(Math.random() * 1000)
+
+/** Fecha en el formato corto de las reuniones: "d-m-aa". */
+export const formatearFechaCorta = (fecha) =>
+  `${fecha.getDate()}-${fecha.getMonth() + 1}-${String(fecha.getFullYear()).slice(-2)}`
+
+/** Agrupa los sábados por mes; Map conserva el orden cronológico de inserción. */
+export const agruparPorMes = (cronograma = []) => {
+  const grupos = new Map()
+  for (const sabado of cronograma) {
+    if (!grupos.has(sabado.mes)) grupos.set(sabado.mes, [])
+    grupos.get(sabado.mes).push(sabado)
+  }
+  return [...grupos].map(([mes, sabados]) => ({ mes, sabados }))
+}
+
+/** Responsables de una reunión (lista de dirigentes + "otro") como texto. */
+export const formatearResponsables = (programa = {}) =>
+  [programa.responsables, programa.responsablesOtro?.trim()].flat().filter(Boolean).join(', ')
 
 export const crearEncabezadoBase = () => ({
   distrito: 'Cochabamba',
@@ -43,7 +61,16 @@ export const crearEvaluacionBase = () => ({
   narrativa: ''
 })
 
-export const crearProgramaBase = () => ({
+export const crearAsistenciaBase = () => ({
+  total: 0,
+  varones: 0,
+  mujeres: 0,
+  ultimaReunion: 0,
+  nuevos: 0,
+  dirigentes: 0
+})
+
+const crearProgramaBase = () => ({
   responsables: [],
   responsablesOtro: '',
   objetivo: '',
@@ -68,15 +95,6 @@ export const crearProgramaBase = () => ({
   evaluacion: crearEvaluacionBase()
 })
 
-export const crearAsistenciaBase = () => ({
-  total: 0,
-  varones: 0,
-  mujeres: 0,
-  ultimaReunion: 0,
-  nuevos: 0,
-  dirigentes: 0
-})
-
 export const storage = {
   leer(clave, porDefecto = null) {
     try {
@@ -89,11 +107,6 @@ export const storage = {
   escribir(clave, valor) {
     try {
       localStorage.setItem(clave, JSON.stringify(valor))
-    } catch {}
-  },
-  remover(clave) {
-    try {
-      localStorage.removeItem(clave)
     } catch {}
   }
 }
@@ -111,7 +124,7 @@ export const generarSabados = (fechaInicio, fechaFin, cronogramaPrevio = []) => 
   while (actual.getDay() !== 6 && actual <= fin) actual.setDate(actual.getDate() + 1)
 
   while (actual <= fin) {
-    const fecha = `${actual.getDate()}-${actual.getMonth() + 1}-${actual.getFullYear().toString().slice(-2)}`
+    const fecha = formatearFechaCorta(actual)
     const existente = cronogramaPrevio.find((s) => s.fecha === fecha)
     const base = crearProgramaBase()
 

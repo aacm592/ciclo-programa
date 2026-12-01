@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useCicloStore } from '../../stores/cicloStore'
-import { areasCrecimiento, objetivosPorRama, RAMAS } from '../../utils/areasCrecimiento.js'
+import { areasCrecimiento, objetivosPorRama, obtenerRamaPorId } from '../../utils/areasCrecimiento.js'
 import IconChevronDown from '../common/IconChevronDown.vue'
 
 const store = useCicloStore()
@@ -16,14 +16,8 @@ const cambiarArea = () => {
   props.objetivo.tardia = ''
 }
 
-const ramaActual = computed(() => store.rama || 'lobatos')
-const infoRama = computed(() => RAMAS.find(r => r.id === ramaActual.value) ?? RAMAS[0])
-const etapas = computed(() => infoRama.value.etapas)
-
-const objetivosDelArea = computed(() => {
-  if (!props.objetivo.area) return null
-  return objetivosPorRama[ramaActual.value]?.[props.objetivo.area] ?? null
-})
+const rama = computed(() => obtenerRamaPorId(store.rama))
+const objetivosDelArea = computed(() => objetivosPorRama[rama.value.id][props.objetivo.area])
 </script>
 
 <template>
@@ -50,13 +44,13 @@ const objetivosDelArea = computed(() => {
       </div>
     </div>
 
-    <!-- Selector Infancia Media -->
-    <div v-for="etapa in etapas" :key="etapa.clave" class="space-y-1.5">
+    <!-- Selector por etapa (media / tardía) -->
+    <div v-for="etapa in rama.etapas" :key="etapa.clave" class="space-y-1.5">
       <label class="text-[10px] font-bold text-jade uppercase">{{ etapa.etiqueta }}</label>
       <div class="relative">
         <select
           v-model="objetivo[etapa.clave]"
-          :disabled="!objetivo.area || !objetivosDelArea"
+          :disabled="!objetivosDelArea"
           class="w-full bg-white/70 dark:bg-black/30 border border-gris-lavanda/30 dark:border-white/10 rounded-lg p-2 pr-8 text-xs text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-jade outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed appearance-none cursor-pointer"
         >
           <option value="" disabled>Selecciona objetivo</option>

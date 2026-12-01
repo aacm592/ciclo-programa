@@ -1,27 +1,20 @@
 <script setup>
 import { computed } from 'vue'
 import { useCicloStore } from '../../stores/cicloStore'
+import { agruparPorMes } from '../../stores/cicloUtils'
 import GlassTextarea from '../common/GlassTextarea.vue'
 
 const store = useCicloStore()
 
-// Un Map conserva el orden de inserción, así los meses quedan en orden cronológico
-const mesesAgrupados = computed(() => {
-  const grupos = new Map()
-  for (const sabado of store.cronograma) {
-    if (!grupos.has(sabado.mes)) grupos.set(sabado.mes, [])
-    grupos.get(sabado.mes).push(sabado)
-  }
-  return [...grupos].map(([mes, sabados]) => ({ mes, sabados }))
-})
-
-const alternarCancelacion = (sabado) => {
-  sabado.cancelado = !sabado.cancelado
-}
+const mesesAgrupados = computed(() => agruparPorMes(store.cronograma))
 </script>
 
 <template>
-  <div class="cronograma">
+  <p v-if="!mesesAgrupados.length" class="p-8 text-center font-bold text-rose-500">
+    No hay sábados generados en el cronograma. Define las fechas en el Módulo A.
+  </p>
+
+  <div v-else class="cronograma">
     <section v-for="grupo in mesesAgrupados" :key="grupo.mes" class="cronograma__mes">
       <h3 class="cronograma__mes-titulo">{{ grupo.mes }}</h3>
 
@@ -33,7 +26,7 @@ const alternarCancelacion = (sabado) => {
       >
         <header class="sabado__cabecera">
           <p class="sabado__fecha">{{ sabado.fecha }}</p>
-          <button type="button" class="sabado__toggle" @click="alternarCancelacion(sabado)">
+          <button type="button" class="sabado__toggle" @click="sabado.cancelado = !sabado.cancelado">
             {{ sabado.cancelado ? 'Restaurar' : 'Cancelar reunión' }}
           </button>
         </header>

@@ -1,5 +1,6 @@
 <script setup>
 import { useCicloStore } from '../../stores/cicloStore'
+import { generarId } from '../../stores/cicloUtils'
 import IconTrash from '../common/IconTrash.vue'
 
 const props = defineProps({
@@ -30,12 +31,10 @@ const recalcularHorarios = (indexActual) => {
 
 const agregarFila = () => {
   const ultima = props.horario[props.horario.length - 1]
-  const proximaHora = ultima && ultima.hora && ultima.duracion 
-    ? sumarMinutos(ultima.hora, ultima.duracion) 
-    : ''
+  const proximaHora = ultima?.hora && ultima.duracion ? sumarMinutos(ultima.hora, ultima.duracion) : ''
 
   props.horario.push({
-    id: Date.now(),
+    id: generarId(),
     hora: proximaHora,
     duracion: 15,
     actividad: '',
@@ -45,13 +44,6 @@ const agregarFila = () => {
   })
 }
 
-// Usamos splice en lugar de filter para no romper la reactividad de la prop en el padre
-const eliminarFila = (id) => {
-  const index = props.horario.findIndex(h => h.id === id)
-  if (index !== -1) {
-    props.horario.splice(index, 1)
-  }
-}
 </script>
 
 <template>
@@ -157,7 +149,7 @@ const eliminarFila = (id) => {
             <td class="p-1 text-center">
               <button
                 type="button"
-                @click="eliminarFila(fila.id)"
+                @click="horario.splice(index, 1)"
                 class="text-rose-500 hover:text-rose-700 p-1 rounded hover:bg-rose-500/10 transition-colors cursor-pointer outline-none inline-flex items-center justify-center"
                 title="Eliminar fila"
               >

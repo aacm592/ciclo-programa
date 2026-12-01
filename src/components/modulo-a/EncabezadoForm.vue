@@ -20,11 +20,11 @@ const store = useCicloStore()
           <GlassInput v-model="store.encabezado.fechaFin" type="date" label="Fecha Fin" />
         </div>
         <!-- Mensaje de error que aparece solo cuando falla la validación al presionar el botón -->
-        <p 
-          v-if="store.errorGenerarSemanas" 
+        <p
+          v-if="store.errorGenerarSemanas"
           class="text-xs font-semibold text-rose-500 mt-1.5 pl-1 animate-fade-in"
         >
-          Debes llenar las fechas
+          {{ store.errorGenerarSemanas }}
         </p>
       </div>
     </div>

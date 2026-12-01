@@ -1,13 +1,31 @@
 <script setup>
+import { ref } from 'vue'
 import iconoEditarCiclo from '../assets/editar-ciclo.svg?raw'
-import { useLandingMenu } from '../composables/useLandingMenu'
+import { useCicloStore } from '../stores/cicloStore'
+import { useTheme } from '../composables/useTheme'
+import { useModalAviso } from '../composables/useModalAviso'
 import IconArchivoAgregar from './common/IconArchivoAgregar.vue'
 import ModalAviso from './shared/ModalAviso.vue'
 import ModalRama from './shared/ModalRama.vue'
 
-const { modal, cerrarModal, mostrarModalRama, intentarCrearCiclo, intentarEditarCiclo, seleccionarRama } = useLandingMenu()
+const store = useCicloStore()
+const { isDarkMode } = useTheme()
+const { modal, cerrarModal, verificarRequisitos } = useModalAviso()
+const mostrarModalRama = ref(false)
 
-defineProps({ isDarkMode: Boolean })
+const intentarCrearCiclo = () => {
+  if (verificarRequisitos()) mostrarModalRama.value = true
+}
+
+const intentarEditarCiclo = () => {
+  const sinCiclo = { btnLabel: 'Crear nuevo ciclo', accion: () => (mostrarModalRama.value = true) }
+  if (verificarRequisitos(sinCiclo)) store.vistaActual = 'moduloA'
+}
+
+const seleccionarRama = (idRama) => {
+  mostrarModalRama.value = false
+  store.crearNuevoCiclo(idRama)
+}
 
 const PILDORAS = [
   { nombre: 'Lobatos',      dot: 'bg-yellow-400' },
@@ -39,13 +57,23 @@ const PILDORAS = [
       <!-- Columna Derecha: Botones Principales -->
       <div :class="['flex flex-col justify-center gap-5 md:pl-8 pt-6 md:pt-0 md:border-l', isDarkMode ? 'border-white/10' : 'border-gris-lavanda/30']">
         <button @click="intentarCrearCiclo"
-          class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition-all text-sm md:text-base font-semibold flex items-center justify-between cursor-pointer group"
+          :class="[
+            'px-6 py-4 rounded-2xl border transition-all text-sm md:text-base font-semibold flex items-center justify-between cursor-pointer group',
+            isDarkMode
+              ? 'bg-white/10 hover:bg-white/20 border-white/20 text-white'
+              : 'bg-white/70 hover:bg-white border-gris-lavanda/40 text-morado shadow-sm'
+          ]"
         >
           Crear nuevo ciclo
           <IconArchivoAgregar class="size-5 shrink-0 group-hover:translate-x-1 transition-transform" />
         </button>
         <button @click="intentarEditarCiclo"
-          class="px-6 py-4 rounded-2xl bg-black/30 hover:bg-black/50 border border-white/10 transition-all text-sm md:text-base font-semibold text-gray-200 flex items-center justify-between cursor-pointer group"
+          :class="[
+            'px-6 py-4 rounded-2xl border transition-all text-sm md:text-base font-semibold flex items-center justify-between cursor-pointer group',
+            isDarkMode
+              ? 'bg-black/30 hover:bg-black/50 border-white/10 text-gray-200'
+              : 'bg-morado/10 hover:bg-morado/20 border-morado/20 text-morado'
+          ]"
         >
           Editar ciclo actual
           <span aria-hidden="true" class="size-5 shrink-0 [&>svg]:size-full group-hover:translate-x-1 transition-transform"
