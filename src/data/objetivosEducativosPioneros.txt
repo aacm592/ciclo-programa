@@ -1,4 +1,107 @@
-Corporalidad|media|ejemplo pioneros corporalidad media
-Corporalidad|media|Otro ejemplo pioneros corporalidad media
-Corporalidad|tardia|Ejemplo pioneros corporalidad tardia
-Creatividad|media|ejemplo pioneros creatividad media
+CORPORALIDAD|Adolescencia|Mantiene un buen estado físico.
+CORPORALIDAD|Adolescencia|Comprende las diferencias físicas y psicológicas en el desarrollo del hombre y de la mujer.
+CORPORALIDAD|Adolescencia|Demuestra constancia en el cuidado de su salud y evita hábitos que la deterioran.
+CORPORALIDAD|Adolescencia|Acepta su imagen corporal.
+CORPORALIDAD|Adolescencia|Se esfuerza por privilegiar sus comportamientos reflexivos por sobre sus reacciones violentas.
+CORPORALIDAD|Adolescencia|Mantiene constantemente un aspecto personal de orden e higiene.
+CORPORALIDAD|Adolescencia|Asume tareas permanentes en la mantención del orden y limpieza de su hogar.
+CORPORALIDAD|Adolescencia|Mantiene una alimentación completa de acuerdo a su edad.
+CORPORALIDAD|Adolescencia|Respeta las diferentes comidas del día y sus horarios.
+CORPORALIDAD|Adolescencia|Prepara programas de alimentación apropiada para las actividades de su Unidad.
+CORPORALIDAD|Adolescencia|Valora el tiempo y lo distribuye adecuadamente entre obligaciones, vida familiar y actividades de integración social.
+CORPORALIDAD|Adolescencia|Incorpora permanentemente a su descanso actividades recreativas variadas.
+CORPORALIDAD|Adolescencia|Acampa regularmente en buenas condiciones técnicas.
+CORPORALIDAD|Adolescencia|Integra a sus actividades habituales la práctica sistemática de un deporte.
+CORPORALIDAD|Adolescencia|Participa en la organización de juegos y actividades recreativas para los demás.
+CREATIVIDAD|Adolescencia|Concentra progresivamente su autoformación en materias vinculadas a sus opciones vocacionales.
+CREATIVIDAD|Adolescencia|Se informa habitualmente de la actualidad por distintos medios y demuestra capacidad de valorar críticamente lo que ve, lee y escucha.
+CREATIVIDAD|Adolescencia|Fundamenta sus apreciaciones sobre los libros y artículos de opinión que lee frecuentemente.
+CREATIVIDAD|Adolescencia|Demuestra capacidad de sintetizar, criticar y proponer.
+CREATIVIDAD|Adolescencia|Presenta continuamente asuntos variados para ser reflexionados y realizados con su Equipo.
+CREATIVIDAD|Adolescencia|Crea juegos y dinámicas de grupo para ser utilizadas por su equipo y desarrolla acciones para motivarlas.
+CREATIVIDAD|Adolescencia|Sabe resolver la mayoría de los problemas técnicos domésticos.
+CREATIVIDAD|Adolescencia|Amplía sus habilidades hacia algunos campos técnicos más complejos: sonido, imagen, mecánica, informática, otros.
+CREATIVIDAD|Adolescencia|Desarrolla algunas especialidades propias de la Rama.
+CREATIVIDAD|Adolescencia|Define sus alternativas vocacionales, considerando las distintas variables que las determinan.
+CREATIVIDAD|Adolescencia|Pone en común sus inquietudes, aspiraciones y creaciones artísticas.
+CREATIVIDAD|Adolescencia|Demuestra selectividad en sus afinidades artísticas y culturales.
+CREATIVIDAD|Adolescencia|Tiende a expresarse de un modo propio, apreciando críticamente tendencias e ídolos sociales.
+CREATIVIDAD|Adolescencia|Relaciona sus valores con los métodos que utiliza la ciencia.
+CREATIVIDAD|Adolescencia|Participa en la aplicación de un proyecto que utilice tecnología innovadora.
+CARÁCTER|Adolescencia|Es capaz de proyectar para su vida adulta las posibilidades de sus actuales capacidades y limitaciones.
+CARÁCTER|Adolescencia|Demuestra que se acepta, no obstante su capacidad de mirarse críticamente.
+CARÁCTER|Adolescencia|Confía en que es capaz de lograr sus propósitos.
+CARÁCTER|Adolescencia|Formula metas para su crecimiento personal.
+CARÁCTER|Adolescencia|Realiza acciones y participa en proyectos destinados a cumplir sus metas.
+CARÁCTER|Adolescencia|Evalúa sus resultados.
+CARÁCTER|Adolescencia|Reconoce el significado de la Ley y los principios en esta etapa de su desarrollo.
+CARÁCTER|Adolescencia|Renueva su compromiso con el Movimiento Scout.
+CARÁCTER|Adolescencia|Opta por valores personales para su vida.
+CARÁCTER|Adolescencia|Es fiel a la palabra dada.
+CARÁCTER|Adolescencia|Es testimonio de los valores que lo inspiran en todos los ámbitos en que actúa.
+CARÁCTER|Adolescencia|Contribuye a que en su Unidad se cifre el honor común en ser consecuentes.
+CARÁCTER|Adolescencia|Es capaz de reírse de sus propios absurdos.
+CARÁCTER|Adolescencia|Es reconocido por su actitud de alegría y optimismo en todos los ambientes en que participa.
+CARÁCTER|Adolescencia|Practica un humor exento de hostilidad y vulgaridad.
+CARÁCTER|Adolescencia|Reconoce en su equipo una comunidad de vida y acoge las críticas que se le formulan.
+CARÁCTER|Adolescencia|Aporta su experiencia personal en las reuniones de su equipo.
+CARÁCTER|Adolescencia|Se compromete en los proyectos de su Unidad y de su Grupo.
+AFECTIVIDAD|Adolescencia|Logra progresivamente manejar sus emociones y sentimientos, dando estabilidad a sus estados de ánimo.
+AFECTIVIDAD|Adolescencia|Se preocupa por encontrar su identidad como persona.
+AFECTIVIDAD|Adolescencia|Acepta sin deprimirse la frustración que le producen sus fracasos.
+AFECTIVIDAD|Adolescencia|Comparte sus sentimientos con su equipo.
+AFECTIVIDAD|Adolescencia|Sabe expresar libremente sus opiniones, en distintas circunstancias, sin descalificar a los demás.
+AFECTIVIDAD|Adolescencia|Es naturalmente afectuoso con las personas.
+AFECTIVIDAD|Adolescencia|Mantiene amistades profundas.
+AFECTIVIDAD|Adolescencia|Identifica el amor hacia los demás como fuente de realización personal y de su felicidad.
+AFECTIVIDAD|Adolescencia|Demuestra capacidad de entregarse sin esperar retribución.
+AFECTIVIDAD|Adolescencia|Comparte y defiende el derecho de los demás a ser valorados por lo que son y no por lo que tienen.
+AFECTIVIDAD|Adolescencia|Tiene opiniones y actitudes coincidentes con sus valores frente a temas relacionados con la sexualidad, tales como el aborto, la homosexualidad, las relaciones sexuales prematrimoniales y otros.
+AFECTIVIDAD|Adolescencia|Sus relaciones afectivas con el sexo complementario son un testimonio de amor y responsabilidad.
+AFECTIVIDAD|Adolescencia|Asume ante el sexo complementario una actitud de respeto e igualdad.
+AFECTIVIDAD|Adolescencia|Participa en actividades destinadas a obtener la igualdad de derechos y oportunidades entre el hombre y la mujer.
+AFECTIVIDAD|Adolescencia|Logra una relación de comprensión y afecto con sus padres, manteniendo una permanente comunicación con ellos.
+AFECTIVIDAD|Adolescencia|Obtiene que sus padres consideren sus discrepancias, confíen en él y amplíen su autonomía personal, respetando a la vez los límites convenidos.
+AFECTIVIDAD|Adolescencia|Mantiene un diálogo enriquecedor con sus hermanos.
+AFECTIVIDAD|Adolescencia|Asume su relación de pareja dentro de su proyecto de vida, en la perspectiva de una preparación a la futura vida en común.
+SOCIABILIDAD|Adolescencia|Demuestra que reconoce como iguales en dignidad a las personas diferentes a él.
+SOCIABILIDAD|Adolescencia|Está siempre disponible para las tareas pesadas o desagradables.
+SOCIABILIDAD|Adolescencia|Asume una posición activa frente a los atropellos a las personas que observa en su vida cotidiana.
+SOCIABILIDAD|Adolescencia|Demuestra que valora la democracia como sistema de generación de la autoridad.
+SOCIABILIDAD|Adolescencia|Respeta la autoridad válidamente elegida, aunque no comparta sus ideas.
+SOCIABILIDAD|Adolescencia|Acepta las decisiones de sus padres y expresa con respeto sus distintos puntos de vista.
+SOCIABILIDAD|Adolescencia|Ejerce su autoridad sin autoritarismos ni abuso.
+SOCIABILIDAD|Adolescencia|Comprende la importancia de la norma para el desarrollo de su libertad con respeto a la libertad de los otros.
+SOCIABILIDAD|Adolescencia|Acepta las normas sin renunciar a su derecho a luchar por su cambio.
+SOCIABILIDAD|Adolescencia|Demuestra esfuerzos por orientar creativamente las tendencias a la rebeldía y a la oposición.
+SOCIABILIDAD|Adolescencia|Conoce las principales organizaciones sociales y de servicio de su comunidad local en las cuales puede prestar su ayuda.
+SOCIABILIDAD|Adolescencia|Participa en las actividades de servicio que se desarrollan en su colegio o trabajo.
+SOCIABILIDAD|Adolescencia|Participa activamente en campañas de servicio y desarrollo de la comunidad organizadas por su Grupo o por la Asociación.
+SOCIABILIDAD|Adolescencia|Demuestra por distintos medios su compromiso con la superación de las diferencias sociales.
+SOCIABILIDAD|Adolescencia|Valora críticamente las ideologías y posiciones políticas de su país.
+SOCIABILIDAD|Adolescencia|Conoce la herencia artística de su cultura: historias, leyendas, danzas, canciones, mitos, artesanías, etc.
+SOCIABILIDAD|Adolescencia|Es capaz de apreciar críticamente los elementos, cambios y metas de su cultura.
+SOCIABILIDAD|Adolescencia|Expresa a través de alguna de sus habilidades artísticas su afecto por los valores de su cultura.
+SOCIABILIDAD|Adolescencia|Conoce la información general sobre el Movimiento en América.
+SOCIABILIDAD|Adolescencia|Participa o ha participado en eventos internacionales o nacionales con asistencia de scouts de otros países.
+SOCIABILIDAD|Adolescencia|Participa en actividades o proyectos destinados a la comprensión interamericana.
+SOCIABILIDAD|Adolescencia|Demuestra que valora la diversidad cultural.
+SOCIABILIDAD|Adolescencia|Fundamenta sus opiniones sobre los problemas más urgentes que afectan al medio ambiente de su comunidad local.
+SOCIABILIDAD|Adolescencia|Aplica en sus campamentos, o en sus proyectos específicos, algunas tecnologías que preservan o mejoran el medio ambiente.
+SOCIABILIDAD|Adolescencia|Desarrolla proyectos de conservación en que intervienen otros jóvenes no scouts.
+ESPIRITUALIDAD|Adolescencia|Demuestra a través de su actitud hacia la naturaleza que toma conciencia de su responsabilidad como colaborador de la obra de Dios.
+ESPIRITUALIDAD|Adolescencia|Organiza actividades destinadas a dar a conocer el testimonio de otras personas.
+ESPIRITUALIDAD|Adolescencia|Profundiza su formación en la religión que profesa.
+ESPIRITUALIDAD|Adolescencia|Confirma su opción de fe en la forma establecida por su Iglesia.
+ESPIRITUALIDAD|Adolescencia|Colabora en las acciones emprendidas por su comunidad religiosa local.
+ESPIRITUALIDAD|Adolescencia|Colabora en las acciones de educación de la fe de los compañeros de su Unidad partícipes de su opción religiosa.
+ESPIRITUALIDAD|Adolescencia|Se preocupa por mantener diariamente momentos de silencio, reflexión y oración personal.
+ESPIRITUALIDAD|Adolescencia|Integra la oración en las decisiones más importantes de su vida.
+ESPIRITUALIDAD|Adolescencia|Prepara oraciones para distintos momentos de la vida de su Unidad, de su Grupo y de su familia.
+ESPIRITUALIDAD|Adolescencia|Revisa constantemente la consecuencia existente entre sus creencias y sus actos.
+ESPIRITUALIDAD|Adolescencia|Comparte con otros jóvenes su experiencia de fidelidad con los valores de su fe.
+ESPIRITUALIDAD|Adolescencia|Promueve en su Unidad la realización de acciones propias de la dimensión social de la fe de sus integrantes.
+ESPIRITUALIDAD|Adolescencia|Se interesa por conocer el pensamiento religioso diferente de las personas con quienes comparte.
+ESPIRITUALIDAD|Adolescencia|Conoce los conceptos básicos de las principales religiones.
+ESPIRITUALIDAD|Adolescencia|Participa en actividades destinadas a dialogar con jóvenes de diferentes ideas religiosas.
+ESPIRITUALIDAD|Adolescencia|Desarrolla una actitud crítica frente a manifestaciones espirituales contrarias a los valores del Movimiento Scout.

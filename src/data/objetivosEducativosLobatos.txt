@@ -1,4 +1,177 @@
-Corporalidad|media|Participo en actividades que ayudan a mantener mi cuerpo fuerte y sano.
-Corporalidad|media|Me doy cuenta de los cambios que se están produciendo en mi cuerpo.
-Corporalidad|tardia|Respeto mi cuerpo y el de los demás.
-Creatividad|media|Aprendo cosas nuevas además de las que me enseñan en la escuela.
+Corporalidad|Media|Se esfuerza por cumplir las orientaciones de los adultos sobre el cuidado de su cuerpo.
+Corporalidad|Media|Demuestra que conoce la ubicación de los principales órganos de su cuerpo.
+Corporalidad|Media|Conoce las principales enfermedades que lo pueden afectar y sus causas.
+Corporalidad|Media|Participa en actividades que desarrollan sus cualidades motrices de coordinación, equilibrio, fuerza, agilidad, velocidad y flexibilidad.
+Corporalidad|Media|Se esfuerza por expresar sus disgustos sin reacciones físicas.
+Corporalidad|Media|Practica los principales hábitos de higiene personal.
+Corporalidad|Media|Realiza pequeñas tareas de orden y limpieza de su entorno.
+Corporalidad|Media|Se esfuerza por comer todo tipo de alimentos.
+Corporalidad|Media|Respeta los horarios de alimentación.
+Corporalidad|Media|Dedica tiempo a sus responsabilidades escolares.
+Corporalidad|Media|Disfruta las actividades al aire libre.
+Corporalidad|Media|Demuestra interés por la práctica de los deportes.
+Corporalidad|Media|Se integra con entusiasmo a los juegos colectivos.
+
+Corporalidad|Tardía|Mide el riesgo en las acciones que realiza.
+Corporalidad|Tardía|Entiende el funcionamiento de los sistemas mayores de su organismo.
+Corporalidad|Tardía|Desarrolla hábitos que protegen su salud.
+Corporalidad|Tardía|Adquiere destrezas en el manejo de algunas de sus cualidades motrices.
+Corporalidad|Tardía|Resuelve los conflictos con sus compañeros sin recurrir a la fuerza.
+Corporalidad|Tardía|Practica la mayoría de los hábitos de higiene personal.
+Corporalidad|Tardía|Demuestra generalmente interés por el orden y limpieza de los lugares en que vive y juega.
+Corporalidad|Tardía|Comprende la importancia de una alimentación sana y equilibrada.
+Corporalidad|Tardía|Practica hábitos de higiene en la manipulación y consumo de los alimentos.
+Corporalidad|Tardía|Demuestra que entiende y acepta la necesidad de distribuir su tiempo entre varias alternativas.
+Corporalidad|Tardía|Respeta las horas de sueño apropiadas a su edad.
+Corporalidad|Tardía|Colabora con las excursiones organizadas por su Unidad.
+Corporalidad|Tardía|Participa en actividades deportivas, conoce sus reglas y acepta perder.
+Corporalidad|Tardía|Participa activamente en juegos colectivos y respeta sus reglas.
+
+Creatividad|Media|Manifiesta lo que le parece sorprendente o extraño.
+Creatividad|Media|Participa en actividades que fomentan su interés en la información.
+Creatividad|Media|Lee el material escrito apropiado a su edad que le proporcionan o sugieren sus padres, profesores y dirigentes.
+Creatividad|Media|Demuestra por distintos medios que retiene las experiencias que ha vivido.
+Creatividad|Media|Narra con detalles pequeñas historias o situaciones vividas en la Unidad.
+Creatividad|Media|Se integra con entusiasmo a los juegos de observación.
+Creatividad|Media|Se integra a los talleres de manualidades de su Unidad.
+Creatividad|Media|Identifica las herramientas que utiliza y describe su uso.
+Creatividad|Media|Describe en general las funciones de las principales profesiones y oficios.
+Creatividad|Media|Participa en actividades relativas a las profesiones y oficios.
+Creatividad|Media|Se manifiesta habitualmente por medio del dibujo y la pintura.
+Creatividad|Media|Participa en cantos, danzas y representaciones artísticas.
+Creatividad|Media|Manifiesta interés por conocer y manipular objetos.
+Creatividad|Media|Describe el uso o aplicación de los objetos que conoce.
+
+Creatividad|Tardía|Demuestra interés por conocer y aprender.
+Creatividad|Tardía|Participa en actividades que desarrollan destrezas de indagación y búsqueda.
+Creatividad|Tardía|Narra con algunos detalles situaciones o episodios de las lecturas que realiza.
+Creatividad|Tardía|Relaciona apropiadamente situaciones de la fantasía con hechos de la realidad.
+Creatividad|Tardía|Explica las conclusiones que recoge de relatos, cuentos y personajes.
+Creatividad|Tardía|Participa continuamente en juegos educativos de distinto tipo.
+Creatividad|Tardía|Ejercita continuamente sus habilidades manuales.
+Creatividad|Tardía|Demuestra progresivamente mayor precisión en los objetos que produce con sus manos.
+Creatividad|Tardía|Manifiesta por distintos medios sus aptitudes.
+Creatividad|Tardía|Participa en dramatizaciones, mímicas y otros medios de expresión relativos a las profesiones y oficios.
+Creatividad|Tardía|Demuestra en distintas actividades su interés por expresarse.
+Creatividad|Tardía|Se expresa aceptablemente a través del lenguaje.
+Creatividad|Tardía|Reconoce y aprecia la calidad expresiva de los demás.
+Creatividad|Tardía|Demuestra interés por conocer las causas de los fenómenos que observa.
+Creatividad|Tardía|Describe soluciones a pequeños problemas.
+
+Carácter|Media|Aprecia lo que es capaz de hacer.
+Carácter|Media|Reconoce y acepta sus errores.
+Carácter|Media|Participa en actividades que le ayudan a descubrir sus logros.
+Carácter|Media|Acepta las sugerencias de sus padres, profesores y dirigentes destinadas a corregir sus errores.
+Carácter|Media|Comprende la importancia de las tareas que asume para incrementar sus logros.
+Carácter|Media|Conoce y comprende la Ley y los principios contenidos en la Promesa de su Rama.
+Carácter|Media|Se compromete con la Ley y los principios de su Rama.
+Carácter|Media|Comprende el alcance y significado de la verdad.
+Carácter|Media|Descubre progresivamente que sus valores scouts se reflejan en sus actitudes ante compañeros y amigos.
+Carácter|Media|Participa en juegos, relatos y representaciones que destacan el valor de verdad.
+Carácter|Media|Expresa frecuentemente su alegría.
+Carácter|Media|Participa con alegría en las actividades de la Unidad.
+Carácter|Media|Manifiesta su humor sin reírse de sus compañeros.
+Carácter|Media|Escucha a sus compañeros de Unidad, dirigentes y familiares.
+
+Carácter|Tardía|Identifica sus principales capacidades y limitaciones.
+Carácter|Tardía|Acepta los defectos y limitaciones que descubre en sí mismo.
+Carácter|Tardía|Valora el significado de sus logros.
+Carácter|Tardía|Se propone pequeños desafíos para superar sus defectos.
+Carácter|Tardía|Cumple generalmente las tareas que asume.
+Carácter|Tardía|Demuestra aceptar el significado para su vida de la Ley, los principios y la Promesa.
+Carácter|Tardía|Aplica la Ley y los principios en las actividades de su Unidad y en su vida personal.
+Carácter|Tardía|Demuestra que se esfuerza por decir siempre la verdad.
+Carácter|Tardía|Comprende progresivamente que sus valores scouts se reflejan en sus actitudes con su familia.
+Carácter|Tardía|Contribuye a crear en su Unidad un ambiente en que se exprese siempre la verdad.
+Carácter|Tardía|Acepta de buen ánimo las dificultades.
+Carácter|Tardía|Comparte con alegría sus logros y los de sus compañeros.
+Carácter|Tardía|Contribuye a que su Unidad manifieste su humor sin agresividad.
+Carácter|Tardía|Mantiene buenas relaciones con sus compañeros de Unidad.
+Carácter|Tardía|Persevera en sus amistades.
+
+AFECTIVIDAD|Media|Expresa espontáneamente sus emociones y sentimientos.
+AFECTIVIDAD|Media|Acepta con tranquilidad separarse de sus padres por corto tiempo con ocasión de campamentos y otras actividades.
+AFECTIVIDAD|Media|Acepta las distintas opiniones de sus compañeros.
+AFECTIVIDAD|Media|Se adapta con facilidad a las relaciones de afecto que se producen en su Unidad.
+AFECTIVIDAD|Media|Demuestra capacidad para hacer amigos.
+AFECTIVIDAD|Media|Está generalmente dispuesto a compartir con todos.
+AFECTIVIDAD|Media|Ayuda a los compañeros más nuevos a integrarse en la Unidad.
+AFECTIVIDAD|Media|Demuestra que asume con naturalidad las diferencias físicas entre el hombre y la mujer.
+AFECTIVIDAD|Media|Recibe con interés la información sexual apropiada a sus inquietudes, proporcionada personalmente por los padres y con toda la verdad.
+AFECTIVIDAD|Media|Comparte continuamente juegos y actividades con sus compañeros y amigos del sexo complementario.
+AFECTIVIDAD|Media|Expresa afecto por sus padres y demás ascendientes de su grupo familiar.
+AFECTIVIDAD|Media|Mantiene una relación fraterna y activa con sus hermanos.
+AFECTIVIDAD|Tardía|Identifica y describe sus emociones y sentimientos.
+AFECTIVIDAD|Tardía|Acepta de buena manera las críticas que se le hacen en la Unidad.
+AFECTIVIDAD|Tardía|Aprende a reflexionar antes de actuar.
+AFECTIVIDAD|Tardía|Dice lo que piensa sin herir a sus compañeros ni burlarse de ellos.
+AFECTIVIDAD|Tardía|Profundiza en sus amistades manteniendo afecto hacia los que no son sus amigos o han dejado de serlo.
+AFECTIVIDAD|Tardía|Manifiesta buena voluntad y disposición a ayudar a los demás.
+AFECTIVIDAD|Tardía|Demuestra capacidad para interesarse en sus compañeros, sin exclusiones sociales o económicas.
+AFECTIVIDAD|Tardía|Conoce el proceso de procreación y nacimiento y la participación del hombre y la mujer en ellos.
+AFECTIVIDAD|Tardía|Demuestra en sus relaciones con el sexo complementario una actitud equitativa e igualitaria.
+AFECTIVIDAD|Tardía|Demuestra que comunica a su familia las experiencias vividas en la Unidad.
+AFECTIVIDAD|Tardía|Comparte con la familia de sus amigos e integra a éstos en determinados momentos de su propia vida familiar.
+
+SOCIABILIDAD|Media|Comparte lo que tiene con sus compañeros.
+SOCIABILIDAD|Media|Cumple las tareas de servicio que se le asignan dentro de su Unidad.
+SOCIABILIDAD|Media|Participa en juegos y actividades relacionadas con los derechos del niño.
+SOCIABILIDAD|Media|Identifica y comprende la autoridad en su casa, en la escuela y en su Unidad.
+SOCIABILIDAD|Media|Colabora con sus compañeros que ejercen autoridad en relación a él.
+SOCIABILIDAD|Media|Acepta las normas establecidas en su casa, en la escuela y en su Unidad.
+SOCIABILIDAD|Media|Ubica los servicios de su vecindario.
+SOCIABILIDAD|Media|Demuestra buena voluntad en el cumplimiento de pequeñas tareas hogareñas.
+SOCIABILIDAD|Media|Contribuye con el aporte solicitado en campañas de asistencia social.
+SOCIABILIDAD|Media|Identifica los símbolos de su país.
+SOCIABILIDAD|Media|Respeta los símbolos de su país.
+SOCIABILIDAD|Media|Participa adecuadamente en actos y celebraciones propias de su Patria.
+SOCIABILIDAD|Media|Ubica las distintas Unidades de su Grupo.
+SOCIABILIDAD|Media|Participa en actividades con otras Unidades de su Grupo.
+SOCIABILIDAD|Media|Identifica los países americanos.
+SOCIABILIDAD|Media|Identifica los principales ejemplares de la fauna y de la flora de su región.
+SOCIABILIDAD|Media|Cuida el medio natural en su hogar.
+SOCIABILIDAD|Media|Desarrolla un pequeño proyecto individual sobre creación de vida vegetal.
+SOCIABILIDAD|Tardía|Manifiesta respeto por las opiniones de los demás.
+SOCIABILIDAD|Tardía|Ayuda constantemente en las tareas de servicio en la Unidad.
+SOCIABILIDAD|Tardía|Demuestra que conoce los derechos del niño y los relaciona con situaciones de actualidad.
+SOCIABILIDAD|Tardía|Respeta la autoridad de sus padres y profesores.
+SOCIABILIDAD|Tardía|Elige y acepta a sus compañeros que ejercen responsabilidades directivas en los grupos a que pertenece.
+SOCIABILIDAD|Tardía|Comprende y respeta las normas establecidas en su casa y en la escuela.
+SOCIABILIDAD|Tardía|Demuestra que desarrolla la capacidad de criticar las normas que lo rigen.
+SOCIABILIDAD|Tardía|Identifica los principales servicios de su comunidad local.
+SOCIABILIDAD|Tardía|Colabora habitualmente en las tareas hogareñas y de su escuela.
+SOCIABILIDAD|Tardía|Participa activamente en campañas de ayuda fraterna para quienes más lo necesitan.
+SOCIABILIDAD|Tardía|Identifica algunos símbolos y manifestaciones de su cultura regional o nacional.
+SOCIABILIDAD|Tardía|Aprecia los distintos símbolos de su cultura y las formas en que se expresan.
+SOCIABILIDAD|Tardía|Participa en su Unidad en representaciones y otras actividades que destacan su herencia cultural.
+SOCIABILIDAD|Tardía|Identifica los distintos Grupos de su Distrito.
+SOCIABILIDAD|Tardía|Participa en actividades de intercambio con Unidades de otros Grupos.
+SOCIABILIDAD|Tardía|Identifica los símbolos patrios de los países americanos.
+SOCIABILIDAD|Tardía|Participa en actividades de educación para la paz.
+SOCIABILIDAD|Tardía|Identifica las principales especies de su país en riesgo de extinción.
+SOCIABILIDAD|Tardía|Protege el medio natural en los lugares en que vive y juega.
+SOCIABILIDAD|Tardía|Mantiene un pequeño jardín.
+
+ESPIRITUALIDAD|Media|Admira y disfruta la naturaleza.
+ESPIRITUALIDAD|Media|Observa y reconoce las buenas acciones de sus compañeros.
+ESPIRITUALIDAD|Media|Manifiesta interés en conocer la religión de su familia.
+ESPIRITUALIDAD|Media|Participa con su familia en las celebraciones de su religión.
+ESPIRITUALIDAD|Media|Participa en las celebraciones religiosas de su Unidad.
+ESPIRITUALIDAD|Media|Demuestra interés en los momentos de oración de su Unidad.
+ESPIRITUALIDAD|Media|Conoce los textos de las oraciones que se practican en su Unidad.
+ESPIRITUALIDAD|Media|Participa activamente en las oraciones que se practican en su hogar.
+ESPIRITUALIDAD|Media|Descubre distintos personajes históricos que se han destacado por vivir de acuerdo a su fe.
+ESPIRITUALIDAD|Media|Descubre progresivamente que los valores de su fe se manifiestan en sus actitudes con su familia.
+ESPIRITUALIDAD|Media|Comprende que la bondad de las personas no depende de que tengan sus mismas ideas religiosas.
+ESPIRITUALIDAD|Tardía|Reconoce la naturaleza como obra de Dios.
+ESPIRITUALIDAD|Tardía|Aprecia las actitudes de bondad en las personas con que se relaciona.
+ESPIRITUALIDAD|Tardía|Expresa las inquietudes que le despierta el conocimiento de su religión.
+ESPIRITUALIDAD|Tardía|Se integra en las actividades de formación de su Iglesia apropiadas a su edad.
+ESPIRITUALIDAD|Tardía|Coopera en las celebraciones religiosas de su Unidad.
+ESPIRITUALIDAD|Tardía|Comprende el sentido de la oración en su Unidad.
+ESPIRITUALIDAD|Tardía|Practica la oración en momentos significativos del día.
+ESPIRITUALIDAD|Tardía|Conduce ocasionalmente las oraciones en su Unidad.
+ESPIRITUALIDAD|Tardía|Reconoce actitudes de personas que se esfuerzan por vivir conforme a sus valores religiosos.
+ESPIRITUALIDAD|Tardía|Comprende que los valores de su fe se manifiestan en sus actitudes ante compañeros y amigos.
+ESPIRITUALIDAD|Tardía|Valora a todos sus compañeros por igual, sin distinción de sus ideas religiosas.
+ESPIRITUALIDAD|Tardía|Identifica la existencia de opciones religiosas distintas de la propia.

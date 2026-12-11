@@ -1,4 +1,35 @@
-Corporalidad|media|ejemplo rover corporalidad media
-Corporalidad|media|Otro ejemplo rovers corporalidad media
-Corporalidad|tardia|Ejemplo rovers corporalidad tardia
-Creatividad|media|ejemplo rovers creatividad media
+CORPORALIDAD|Juventud|Asume la parte de responsabilidad que le corresponde en el desarrollo armónico de su cuerpo.
+CORPORALIDAD|Juventud|Valora su aspecto y cuida su higiene personal y la de su entorno.
+CORPORALIDAD|Juventud|Mantiene una alimentación sencilla y adecuada.
+CORPORALIDAD|Juventud|Conoce los procesos biológicos que regulan su organismo, protege su salud, acepta sus posibilidades físicas y orienta sus impulsos y fuerzas.
+CORPORALIDAD|Juventud|Administra su tiempo equilibradamente entre sus diversas obligaciones, practicando formas apropiadas de descanso.
+CORPORALIDAD|Juventud|Convive constantemente en la naturaleza y participa en actividades deportivas y recreativas.
+CREATIVIDAD|Juventud|Incrementa continuamente sus conocimientos mediante la autoformación y el aprendizaje sistemático.
+CREATIVIDAD|Juventud|Actúa con agilidad mental ante las situaciones más diversas, desarrollando su capacidad de pensar, innovar y aventurar.
+CREATIVIDAD|Juventud|Une los conocimientos teórico y práctico mediante la aplicación constante de sus habilidades técnicas y manuales.
+CREATIVIDAD|Juventud|Elige su vocación considerando conjuntamente sus aptitudes, posibilidades e intereses; y valora sin prejuicios las opciones de los demás.
+CREATIVIDAD|Juventud|Expresa lo que piensa y siente a través de distintos medios, creando en los ambientes en que actúa espacios gratos que faciliten el encuentro y el perfeccionamiento entre las personas.
+CREATIVIDAD|Juventud|Valora la ciencia y la técnica como medios para comprender y servir al hombre, la sociedad y el mundo.
+CARÁCTER|Juventud|Conoce sus posibilidades y limitaciones, aceptándose con capacidad de autocrítica y manteniendo a la vez una buena imagen de sí mismo.
+CARÁCTER|Juventud|Es el principal responsable de su desarrollo y se esfuerza por superarse constantemente.
+CARÁCTER|Juventud|Construye su proyecto de vida en base a los valores de la Ley y la Promesa Scout.
+CARÁCTER|Juventud|Actúa consecuentemente con los valores que lo inspiran.
+CARÁCTER|Juventud|Enfrenta la vida con alegría y sentido del humor.
+CARÁCTER|Juventud|Reconoce en su grupo de pertenencia un apoyo para su crecimiento personal y para la realización de su proyecto de vida.
+AFECTIVIDAD|Juventud|Logra y mantiene un estado interior de libertad, equilibrio y madurez emocional.
+AFECTIVIDAD|Juventud|Practica una conducta asertiva y una actitud afectuosa hacia las demás personas, sin inhibiciones ni agresividad.
+AFECTIVIDAD|Juventud|Construye su felicidad personal en el amor, sirviendo a los otros sin esperar recompensa y valorándolos por lo que son.
+AFECTIVIDAD|Juventud|Conoce, acepta y respeta su sexualidad y la del sexo complementario como expresión del amor.
+AFECTIVIDAD|Juventud|Reconoce el matrimonio y la familia como base de la sociedad, convirtiendo la suya en una comunidad de amor conyugal, filial y fraterno.
+SOCIABILIDAD|Juventud|Vive su libertad de un modo solidario, ejerciendo sus derechos, cumpliendo sus obligaciones y defendiendo igual derecho para los demás.
+SOCIABILIDAD|Juventud|Reconoce y respeta la autoridad válidamente establecida y la ejerce al servicio de los demás.
+SOCIABILIDAD|Juventud|Cumple las normas que la sociedad se ha dado, evaluándolas con responsabilidad y sin renunciar a cambiarlas.
+SOCIABILIDAD|Juventud|Sirve activamente en su comunidad local, contribuyendo a crear una sociedad justa, participativa y fraterna.
+SOCIABILIDAD|Juventud|Hace suyos los valores de su país, su pueblo y su cultura.
+SOCIABILIDAD|Juventud|Promueve la cooperación internacional, la hermandad mundial y el encuentro de los pueblos, luchando por la comprensión y la paz.
+SOCIABILIDAD|Juventud|Contribuye a preservar la vida a través de la conservación de la integridad del mundo natural.
+ESPIRITUALIDAD|Juventud|Busca siempre a Dios en forma personal y comunitaria, aprendiendo a reconocerlo en los hombres y en la Creación.
+ESPIRITUALIDAD|Juventud|Adhiere a principios espirituales, es fiel a la religión que los expresa y acepta los deberes que de ello se desprenden.
+ESPIRITUALIDAD|Juventud|Practica la oración personal y comunitaria, como expresión del amor a Dios y como un medio de relacionarse con El.
+ESPIRITUALIDAD|Juventud|Integra sus principios religiosos a su conducta cotidiana, estableciendo coherencia entre su fe, su vida personal y su participación social.
+ESPIRITUALIDAD|Juventud|Dialoga con todas las personas cualquiera sea su opción religiosa, buscando establecer vínculos de comunión entre los hombres.
