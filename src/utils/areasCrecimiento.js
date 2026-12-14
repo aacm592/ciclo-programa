@@ -62,6 +62,36 @@ export const areasCrecimiento = Object.freeze([
  * @param {string} textoPlano Contenido crudo del archivo de texto
  * @returns {Record<string, { media: string[], tardia: string[] }>}
  */
+/**
+ * Normaliza texto eliminando espacios, mayúsculas y tildes para comparaciones seguras.
+ */
+const normalizarTexto = (texto) =>
+  texto
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+
+const MAPA_AREAS = Object.fromEntries(
+  areasCrecimiento.map((area) => [normalizarTexto(area), area])
+)
+
+const MAPA_ETAPAS = {
+  media: ['media'],
+  tardia: ['tardia'],
+  prepubertad: ['media'],
+  pubertad: ['tardia'],
+  adolescencia: ['media', 'tardia'],
+  juventud: ['media', 'tardia']
+}
+
+/**
+ * Parsea un archivo de texto plano con formato "Área | Etapa | Objetivo"
+ * a una estructura de datos categorizada por área y etapa.
+ *
+ * @param {string} textoPlano Contenido crudo del archivo de texto
+ * @returns {Record<string, { media: string[], tardia: string[] }>}
+ */
 const parsearTextoAObjetivos = (textoPlano) => {
   const areaObj = Object.fromEntries(areasCrecimiento.map((area) => [area, { media: [], tardia: [] }]))
 
@@ -74,11 +104,13 @@ const parsearTextoAObjetivos = (textoPlano) => {
 
     const [areaRaw, etapaRaw, ...resto] = partes
     const objetivo = resto.join('|').trim()
-    const area = areaRaw.trim()
-    const etapa = etapaRaw.trim().toLowerCase()
+    const area = MAPA_AREAS[normalizarTexto(areaRaw)]
+    const clavesEtapa = MAPA_ETAPAS[normalizarTexto(etapaRaw)]
 
-    if (areaObj[area] && (etapa === 'media' || etapa === 'tardia') && objetivo) {
-      areaObj[area][etapa].push(objetivo)
+    if (area && clavesEtapa && objetivo) {
+      for (const clave of clavesEtapa) {
+        areaObj[area][clave].push(objetivo)
+      }
     }
   }
 

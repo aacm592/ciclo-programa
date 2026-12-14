@@ -44,6 +44,20 @@ const agregarFila = () => {
   })
 }
 
+const eliminarFila = (index) => {
+  const horaOriginal = props.horario[index]?.hora
+  props.horario.splice(index, 1)
+
+  if (props.horario.length === 0) return
+
+  if (index === 0) {
+    if (horaOriginal) props.horario[0].hora = horaOriginal
+    recalcularHorarios(0)
+  } else {
+    recalcularHorarios(index - 1)
+  }
+}
+
 </script>
 
 <template>
@@ -149,7 +163,7 @@ const agregarFila = () => {
             <td class="p-1 text-center">
               <button
                 type="button"
-                @click="horario.splice(index, 1)"
+                @click="eliminarFila(index)"
                 class="text-rose-500 hover:text-rose-700 p-1 rounded hover:bg-rose-500/10 transition-colors cursor-pointer outline-none inline-flex items-center justify-center"
                 title="Eliminar fila"
               >
