@@ -11,7 +11,7 @@ import ModalAviso from './shared/ModalAviso.vue'
 const BOTONES_NAV = [
   { label: 'Editar Ciclo', vista: 'moduloA', activoEn: ['moduloA', 'moduloB', 'moduloC'] },
   { label: 'Evaluar Reunión', vista: 'evaluacion', activoEn: ['evaluacion'] },
-  { label: 'Dirigentes', vista: 'dirigentes', activoEn: ['dirigentes'] }
+  { label: 'Opciones', vista: 'opciones', activoEn: [] }
 ]
 
 const store = useCicloStore()
@@ -19,8 +19,11 @@ const { isDarkMode, toggleTheme } = useTheme()
 const { modal, cerrarModal, verificarRequisitos } = useModalAviso()
 
 const navegarA = (vista) => {
-  // Inicio y dirigentes siempre son accesibles; la planificación exige dirigentes y ciclo
-  const libre = vista === 'landing' || vista === 'dirigentes'
+  if (vista === 'opciones') {
+    store.modalOpcionesAbierto = true
+    return
+  }
+  const libre = vista === 'landing'
   if (
     libre ||
     verificarRequisitos({ btnLabel: 'Ir a crear ciclo', accion: () => (store.vistaActual = 'landing') })
@@ -28,7 +31,9 @@ const navegarA = (vista) => {
     store.vistaActual = vista
 }
 
-const activeIndex = computed(() => BOTONES_NAV.findIndex((b) => b.activoEn.includes(store.vistaActual)))
+const activeIndex = computed(() =>
+  store.modalOpcionesAbierto ? 2 : BOTONES_NAV.findIndex((b) => b.activoEn.includes(store.vistaActual))
+)
 const claseBotonIcono = computed(() => [
   'p-2.5 rounded-full border transition-all cursor-pointer flex items-center justify-center',
   isDarkMode.value

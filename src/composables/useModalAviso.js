@@ -33,7 +33,7 @@ export function useModalAviso() {
         'Sin dirigentes registrados',
         'Aún no tienes dirigentes en tu lista, añádelos con el siguiente botón para poder asignarlos en las reuniones.',
         'Añadir dirigentes',
-        () => (store.vistaActual = 'dirigentes')
+        () => (store.modalOpcionesAbierto = true)
       )
       return false
     }

@@ -1,4 +1,6 @@
 export const CLAVE_ESTADO = 'scout_estado_ciclo'
+export const CLAVE_CICLOS = 'scout_ciclos_lista'
+export const CLAVE_CICLO_ACTIVO = 'scout_ciclo_activo'
 export const CLAVE_DIRIGENTES = 'scout_dirigentes'
 export const RAMA_DEFAULT = 'lobatos'
 export const MIN_FILAS = 3
@@ -94,6 +96,74 @@ const crearProgramaBase = () => ({
   asistencia: crearAsistenciaBase(),
   evaluacion: crearEvaluacionBase()
 })
+
+export const crearCicloBase = (rama = RAMA_DEFAULT) => ({
+  id: generarId(),
+  rama,
+  encabezado: crearEncabezadoBase(),
+  diagnosticos: crearFilasBase(),
+  enfasis: crearFilasBase(),
+  juegoDemocratico: '',
+  actividadesSeleccionadas: ['', '', ''],
+  cronograma: [],
+  actualizadoEn: new Date().toISOString()
+})
+
+/**
+ * Normaliza y sanea un objeto de ciclo (proveniente de localStorage o de un JSON importado)
+ * garantizando que tenga todas las propiedades requeridas por la aplicación.
+ */
+export const normalizarCiclo = (datos, forzarNuevoId = false) => {
+  if (!datos || typeof datos !== 'object') return null
+
+  const ramasValidas = ['lobatos', 'exploradores', 'pioneros', 'rovers']
+  const ramaValida = ramasValidas.includes(datos.rama) ? datos.rama : RAMA_DEFAULT
+  const base = crearCicloBase(ramaValida)
+
+  const cronogramaNormalizado = Array.isArray(datos.cronograma)
+    ? datos.cronograma.map((reunion) => {
+        const progBase = crearProgramaBase()
+        const progActual = reunion?.programa ?? {}
+        const horarioNormalizado = Array.isArray(progActual.horario)
+          ? progActual.horario.map((fila) => ({
+              ...fila,
+              id: fila?.id ?? generarId(),
+              duracion: fila?.duracion === '15 min' ? 15 : fila?.duracion ?? 15
+            }))
+          : progBase.horario
+
+        return {
+          ...reunion,
+          programa: {
+            ...progBase,
+            ...progActual,
+            horario: horarioNormalizado,
+            asistencia: { ...progBase.asistencia, ...(progActual.asistencia ?? {}) },
+            evaluacion: { ...progBase.evaluacion, ...(progActual.evaluacion ?? {}) }
+          }
+        }
+      })
+    : []
+
+  return {
+    ...base,
+    ...datos,
+    id: forzarNuevoId || !datos.id ? generarId() : datos.id,
+    rama: ramaValida,
+    encabezado: { ...base.encabezado, ...(datos.encabezado ?? {}) },
+    diagnosticos: Array.isArray(datos.diagnosticos) && datos.diagnosticos.length
+      ? datos.diagnosticos
+      : base.diagnosticos,
+    enfasis: Array.isArray(datos.enfasis) && datos.enfasis.length
+      ? datos.enfasis
+      : base.enfasis,
+    actividadesSeleccionadas: Array.isArray(datos.actividadesSeleccionadas)
+      ? datos.actividadesSeleccionadas
+      : base.actividadesSeleccionadas,
+    cronograma: cronogramaNormalizado,
+    actualizadoEn: datos.actualizadoEn || new Date().toISOString()
+  }
+}
 
 export const storage = {
   leer(clave, porDefecto = null) {

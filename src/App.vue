@@ -9,6 +9,7 @@ import GlassCard from './components/common/GlassCard.vue'
 import GlassButton from './components/common/GlassButton.vue'
 import AppNavbar from './components/AppNavbar.vue'
 import ModalExportarPDF from './components/shared/ModalExportarPDF.vue'
+import ModalOpciones from './components/shared/ModalOpciones.vue'
 
 const store = useCicloStore()
 const { isDarkMode } = useTheme()
@@ -124,5 +125,10 @@ const ejecutar = (accion) => {
     @cerrar="modalPdfAbierto = false"
     @exportar-solo="manejarExportarSolo"
     @exportar-fusionado="manejarExportarFusionado"
+  />
+
+  <ModalOpciones
+    :show="store.modalOpcionesAbierto"
+    @close="store.modalOpcionesAbierto = false"
   />
 </template>

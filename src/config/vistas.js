@@ -1,5 +1,4 @@
 import LandingMenu from '../components/LandingMenu.vue'
-import ListaDirigentes from '../components/configuracion/ListaDirigentes.vue'
 import PlanificacionCiclo from '../components/modulo-a/PlanificacionCiclo.vue'
 import CronogramaGrid from '../components/modulo-b/CronogramaGrid.vue'
 import PlanificacionSemanas from '../components/modulo-c/PlanificacionSemanas.vue'
@@ -31,8 +30,6 @@ const ACCION_EXPORTAR = {
  */
 export const vistas = {
   landing: { component: LandingMenu },
-
-  dirigentes: { component: ListaDirigentes, wrapperClass: 'max-w-2xl mx-auto' },
 
   evaluacion: {
     component: EvaluacionReunion,
