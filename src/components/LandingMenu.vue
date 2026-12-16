@@ -22,9 +22,9 @@ const intentarEditarCiclo = () => {
   if (verificarRequisitos(sinCiclo)) store.vistaActual = 'moduloA'
 }
 
-const seleccionarRama = (idRama) => {
+const seleccionarRama = (idRama, sobrescribir = false) => {
   mostrarModalRama.value = false
-  store.crearNuevoCiclo(idRama)
+  store.crearNuevoCiclo(idRama, sobrescribir)
 }
 
 const PILDORAS = [

@@ -147,9 +147,20 @@ export const useCicloStore = defineStore('ciclo', () => {
     })
   }
 
-  const crearNuevoCiclo = (nuevaRama) => {
+  const crearNuevoCiclo = (nuevaRama, sobrescribir = false) => {
     const nuevo = crearCicloBase(nuevaRama)
-    ciclos.value.unshift(nuevo)
+
+    if (sobrescribir && cicloActivoId.value) {
+      const idx = ciclos.value.findIndex((c) => c.id === cicloActivoId.value)
+      if (idx !== -1) {
+        ciclos.value[idx] = nuevo
+      } else {
+        ciclos.value.unshift(nuevo)
+      }
+    } else {
+      ciclos.value.unshift(nuevo)
+    }
+
     storage.escribir(CLAVE_CICLOS, ciclos.value)
     seleccionarCiclo(nuevo.id, 'moduloA')
   }
