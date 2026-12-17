@@ -1,7 +1,12 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useCicloStore } from '../../stores/cicloStore'
-import { crearAsistenciaBase, crearEvaluacionBase, formatearFechaCorta } from '../../stores/cicloUtils'
+import {
+  crearAsistenciaBase,
+  crearEvaluacionBase,
+  formatearFechaCorta,
+  PREGUNTAS_EVALUACION
+} from '../../stores/cicloUtils'
 import GlassInput from '../common/GlassInput.vue'
 import GlassTextarea from '../common/GlassTextarea.vue'
 import IconCalendario from '../common/IconCalendario.vue'
@@ -16,13 +21,6 @@ const CAMPOS_ASISTENCIA = [
 ]
 
 const OPCIONES_EVALUACION = ['Sí', 'No', 'Parcial']
-
-const PREGUNTAS_EVALUACION = [
-  { key: 'cumplePrograma', label: '¿Se cumplió el programa?' },
-  { key: 'cumpleObjetivo', label: '¿Se cumplió el objetivo de la actividad principal?' },
-  { key: 'contribuyeObjetivos', label: '¿Se logró contribuir al desarrollo de los objetivos?' },
-  { key: 'coherenciaEnfasis', label: '¿Las actividades guardaron coherencia con el énfasis?' }
-]
 
 const store = useCicloStore()
 const fechaHoy = formatearFechaCorta(new Date())

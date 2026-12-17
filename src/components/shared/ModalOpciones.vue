@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useCicloStore } from '../../stores/cicloStore'
+import { formatearResumenCiclo } from '../../stores/cicloUtils'
 import { obtenerRamaPorId } from '../../utils/areasCrecimiento'
 import ListaDirigentes from '../configuracion/ListaDirigentes.vue'
 import IconChevronDown from '../common/IconChevronDown.vue'
@@ -13,29 +14,8 @@ const store = useCicloStore()
 const inputImportar = ref(null)
 const feedback = ref({ tipo: '', texto: '' })
 
-const MESES_MIN = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
-]
-
-const etiquetaCiclo = (c) => {
-  const rama = obtenerRamaPorId(c.rama).nombre
-  const unidad = c.encabezado?.tropa?.trim() || 'Sin unidad'
-  const numLimpio = String(c.encabezado?.cicloNumero || '')
-    .replace(/^(ciclo\s*)?#?\s*/i, '')
-    .trim()
-  const num = numLimpio ? ` #${numLimpio}` : ''
-
-  let periodo = ' (Sin fechas)'
-  if (c.encabezado?.fechaInicio && c.encabezado?.fechaFin) {
-    const fIni = new Date(`${c.encabezado.fechaInicio}T12:00:00`)
-    const fFin = new Date(`${c.encabezado.fechaFin}T12:00:00`)
-    if (!isNaN(fIni) && !isNaN(fFin)) {
-      periodo = ` (${MESES_MIN[fIni.getMonth()]} - ${MESES_MIN[fFin.getMonth()]} ${fFin.getFullYear()})`
-    }
-  }
-  return `${rama} ${unidad}${num}${periodo}`
-}
+const etiquetaCiclo = (c) =>
+  `${obtenerRamaPorId(c.rama).nombre} ${formatearResumenCiclo(c.encabezado, 'Sin unidad', ' (Sin fechas)')}`
 
 const alCambiarCiclo = (e) => {
   store.seleccionarCiclo(Number(e.target.value))

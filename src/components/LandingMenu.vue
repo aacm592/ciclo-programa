@@ -28,10 +28,10 @@ const seleccionarRama = (idRama, sobrescribir = false) => {
 }
 
 const PILDORAS = [
-  { nombre: 'Lobatos',      dot: 'bg-yellow-400' },
-  { nombre: 'Exploradores', dot: 'bg-blue-500'   },
-  { nombre: 'Pioneros',     dot: 'bg-red-500'    },
-  { nombre: 'Rovers',       dot: 'bg-green-500'  },
+  { id: 'lobatos',      nombre: 'Lobatos',      dot: 'bg-yellow-400', activa: 'border-amber-400/40 bg-amber-500/10 text-amber-800 dark:text-amber-200' },
+  { id: 'exploradores', nombre: 'Exploradores', dot: 'bg-blue-500',   activa: 'border-blue-400/40 bg-blue-500/10 text-blue-800 dark:text-blue-200' },
+  { id: 'pioneros',     nombre: 'Pioneros',     dot: 'bg-red-500',    activa: 'border-rose-400/40 bg-rose-500/10 text-rose-800 dark:text-rose-200' },
+  { id: 'rovers',       nombre: 'Rovers',       dot: 'bg-green-500',  activa: 'border-emerald-400/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200' },
 ]
 </script>
 
@@ -86,9 +86,11 @@ const PILDORAS = [
     <!-- Fila Inferior: Etiquetas tipo píldora -->
     <div :class="['mt-20 flex flex-wrap gap-4 pt-8 border-t transition-colors', isDarkMode ? 'border-white/10' : 'border-gris-lavanda/20']">
       <span
-        v-for="p in PILDORAS" :key="p.nombre"
-        :class="['px-4 py-1.5 rounded-full border text-xs flex items-center gap-2',
-          isDarkMode ? 'border-white/20 text-gray-200 bg-white/5' : 'border-gris-lavanda/30 text-morado bg-white/50']"
+        v-for="p in PILDORAS" :key="p.id"
+        :class="['px-4 py-1.5 rounded-full border text-xs flex items-center gap-2 transition-colors',
+          !store.tieneCicloCreado || store.rama === p.id
+            ? ['pildora-cristal', p.activa]
+            : isDarkMode ? 'border-white/15 text-gray-400 bg-white/5' : 'border-gris-lavanda/30 text-slate-500 bg-white/50']"
       >
         <span :class="['w-1.5 h-1.5 rounded-full', p.dot]"></span> {{ p.nombre }}
       </span>
@@ -98,3 +100,41 @@ const PILDORAS = [
   <ModalAviso :modal="modal" @close="cerrarModal" />
   <ModalRama :show="mostrarModalRama" @seleccionar="seleccionarRama" @cancelar="mostrarModalRama = false" />
 </template>
+
+<style scoped>
+.pildora-cristal {
+  position: relative;
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.pildora-cristal::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 38%,
+    color-mix(in srgb, color-mix(in srgb, currentColor 35%, white) 35%, transparent) 50%,
+    transparent 62%
+  ) 0% 50% / 250% 100% no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: pildora-cristal 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pildora-cristal {
+  0%, 100% { background-position: 130% 50%; }
+  50% { background-position: -30% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pildora-cristal::before { animation: none; }
+}
+</style>

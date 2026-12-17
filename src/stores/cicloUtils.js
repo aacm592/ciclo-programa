@@ -6,25 +6,38 @@ export const RAMA_DEFAULT = 'lobatos'
 export const MIN_FILAS = 3
 
 const MESES = [
-  'ENERO',
-  'FEBRERO',
-  'MARZO',
-  'ABRIL',
-  'MAYO',
-  'JUNIO',
-  'JULIO',
-  'AGOSTO',
-  'SEPTIEMBRE',
-  'OCTUBRE',
-  'NOVIEMBRE',
-  'DICIEMBRE'
+  'ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO',
+  'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'
+]
+
+export const PREGUNTAS_EVALUACION = [
+  { key: 'cumplePrograma', label: '¿Se cumplió el programa?' },
+  { key: 'cumpleObjetivo', label: '¿Se cumplió el objetivo de la actividad principal?' },
+  { key: 'contribuyeObjetivos', label: '¿Se logró contribuir al desarrollo de los objetivos?' },
+  { key: 'coherenciaEnfasis', label: '¿Las actividades guardaron coherencia con el énfasis?' }
 ]
 
 export const generarId = () => Date.now() + Math.floor(Math.random() * 1000)
 
-/** Fecha en el formato corto de las reuniones: "d-m-aa". */
 export const formatearFechaCorta = (fecha) =>
   `${fecha.getDate()}-${fecha.getMonth() + 1}-${String(fecha.getFullYear()).slice(-2)}`
+
+export const formatearResumenCiclo = (encabezado = {}, unidadDefault = 'Unidad', periodoDefault = '') => {
+  const unidad = (encabezado.tropa || '').trim() || unidadDefault
+  const numLimpio = String(encabezado.cicloNumero || '').replace(/^(ciclo\s*)?#?\s*/i, '').trim()
+  const num = numLimpio ? ` #${numLimpio}` : ''
+  let periodo = periodoDefault
+  if (encabezado.fechaInicio && encabezado.fechaFin) {
+    const fIni = new Date(`${encabezado.fechaInicio}T12:00:00`)
+    const fFin = new Date(`${encabezado.fechaFin}T12:00:00`)
+    if (!isNaN(fIni) && !isNaN(fFin)) {
+      const mIni = MESES[fIni.getMonth()].toLowerCase()
+      const mFin = MESES[fFin.getMonth()].toLowerCase()
+      periodo = ` (${mIni} - ${mFin} ${fFin.getFullYear()})`
+    }
+  }
+  return `${unidad}${num}${periodo}`
+}
 
 /** Agrupa los sábados por mes; Map conserva el orden cronológico de inserción. */
 export const agruparPorMes = (cronograma = []) => {
@@ -84,28 +97,26 @@ const PLANTILLA_HORARIO = [
   { hora: '17:45', duracion: 15, actividad: 'Cierre de reunión' }
 ]
 
-export const crearHorarioBase = () => [
-  {
-    id: generarId(),
-    hora: '15:00',
-    duracion: 15,
-    actividad: 'Formación inicial',
-    materiales: '',
-    responsables: '',
-    observaciones: ''
-  }
-]
+export const crearFilaHorario = (campos = {}) => ({
+  id: generarId(),
+  hora: '15:00',
+  duracion: 15,
+  actividad: '',
+  materiales: '',
+  responsables: '',
+  observaciones: '',
+  ...campos
+})
+
+export const crearHorarioBase = () => [crearFilaHorario({ actividad: 'Formación inicial' })]
 
 export const crearPlantillaHorario = () =>
-  PLANTILLA_HORARIO.map((f, i) => ({
-    id: generarId() + i,
-    hora: f.hora,
-    duracion: f.duracion,
-    actividad: f.actividad,
-    materiales: '',
-    responsables: '',
-    observaciones: ''
-  }))
+  PLANTILLA_HORARIO.map((f, i) => crearFilaHorario({ ...f, id: generarId() + i }))
+
+const sinExtras = (fila) =>
+  !String(fila?.materiales || '').trim() &&
+  !String(fila?.responsables || '').trim() &&
+  !String(fila?.observaciones || '').trim()
 
 export const esHorarioPlantilla = (horario = []) =>
   Array.isArray(horario) &&
@@ -116,9 +127,7 @@ export const esHorarioPlantilla = (horario = []) =>
       fila?.hora === esperado.hora &&
       Number(fila?.duracion) === esperado.duracion &&
       String(fila?.actividad || '').trim() === esperado.actividad &&
-      !String(fila?.materiales || '').trim() &&
-      !String(fila?.responsables || '').trim() &&
-      !String(fila?.observaciones || '').trim()
+      sinExtras(fila)
     )
   })
 
@@ -128,13 +137,8 @@ export const esHorarioVacio = (horario = []) => {
 
   const fila = horario[0]
   const actividad = String(fila?.actividad || '').trim()
-  const sinExtras =
-    !String(fila?.materiales || '').trim() &&
-    !String(fila?.responsables || '').trim() &&
-    !String(fila?.observaciones || '').trim()
-
   return (
-    sinExtras &&
+    sinExtras(fila) &&
     (!actividad || actividad === 'Formación inicial') &&
     (!fila?.hora || fila.hora === '15:00') &&
     (fila?.duracion === '' || fila?.duracion == null || Number(fila.duracion) === 15)
@@ -147,14 +151,21 @@ const crearProgramaBase = () => ({
   objetivo: '',
   horario: crearHorarioBase(),
   nota: '',
-  objetivosEducativos: [
-    { id: 1, area: '', media: '', tardia: '' },
-    { id: 2, area: '', media: '', tardia: '' },
-    { id: 3, area: '', media: '', tardia: '' }
-  ],
+  objetivosEducativos: [1, 2, 3].map((id) => ({ id, area: '', media: '', tardia: '' })),
   asistencia: crearAsistenciaBase(),
   evaluacion: crearEvaluacionBase()
 })
+
+const combinarPrograma = (progActual = {}, extras = {}) => {
+  const base = crearProgramaBase()
+  return {
+    ...base,
+    ...progActual,
+    ...extras,
+    asistencia: { ...base.asistencia, ...(progActual.asistencia ?? {}) },
+    evaluacion: { ...base.evaluacion, ...(progActual.evaluacion ?? {}) }
+  }
+}
 
 export const crearCicloBase = (rama = RAMA_DEFAULT) => ({
   id: generarId(),
@@ -169,11 +180,7 @@ export const crearCicloBase = (rama = RAMA_DEFAULT) => ({
   actualizadoEn: new Date().toISOString()
 })
 
-/**
- * Normaliza y sanea un objeto de ciclo (proveniente de localStorage o de un JSON importado)
- * garantizando que tenga todas las propiedades requeridas por la aplicación.
- */
-export const normalizarCiclo = (datos, forzarNuevoId = false) => {
+export const normalizarCiclo = (datos) => {
   if (!datos || typeof datos !== 'object') return null
 
   const ramasValidas = ['lobatos', 'exploradores', 'pioneros', 'rovers']
@@ -182,44 +189,27 @@ export const normalizarCiclo = (datos, forzarNuevoId = false) => {
 
   const cronogramaNormalizado = Array.isArray(datos.cronograma)
     ? datos.cronograma.map((reunion) => {
-        const progBase = crearProgramaBase()
         const progActual = reunion?.programa ?? {}
-        const horarioNormalizado = Array.isArray(progActual.horario)
+        const horario = Array.isArray(progActual.horario)
           ? progActual.horario.map((fila) => ({
               ...fila,
               id: fila?.id ?? generarId(),
               duracion: fila?.duracion === '15 min' ? 15 : fila?.duracion ?? 15
             }))
-          : progBase.horario
-
-        return {
-          ...reunion,
-          programa: {
-            ...progBase,
-            ...progActual,
-            horario: horarioNormalizado,
-            asistencia: { ...progBase.asistencia, ...(progActual.asistencia ?? {}) },
-            evaluacion: { ...progBase.evaluacion, ...(progActual.evaluacion ?? {}) }
-          }
-        }
+          : crearHorarioBase()
+        return { ...reunion, programa: combinarPrograma(progActual, { horario }) }
       })
     : []
 
   return {
     ...base,
     ...datos,
-    id: forzarNuevoId || !datos.id ? generarId() : datos.id,
+    id: datos.id || generarId(),
     rama: ramaValida,
     encabezado: { ...base.encabezado, ...(datos.encabezado ?? {}) },
-    diagnosticos: Array.isArray(datos.diagnosticos) && datos.diagnosticos.length
-      ? datos.diagnosticos
-      : base.diagnosticos,
-    enfasis: Array.isArray(datos.enfasis) && datos.enfasis.length
-      ? datos.enfasis
-      : base.enfasis,
-    actividadesSeleccionadas: Array.isArray(datos.actividadesSeleccionadas)
-      ? datos.actividadesSeleccionadas
-      : base.actividadesSeleccionadas,
+    diagnosticos: Array.isArray(datos.diagnosticos) && datos.diagnosticos.length ? datos.diagnosticos : base.diagnosticos,
+    enfasis: Array.isArray(datos.enfasis) && datos.enfasis.length ? datos.enfasis : base.enfasis,
+    actividadesSeleccionadas: Array.isArray(datos.actividadesSeleccionadas) ? datos.actividadesSeleccionadas : base.actividadesSeleccionadas,
     usarPlantillaHorario: datos.usarPlantillaHorario ?? true,
     cronograma: cronogramaNormalizado,
     actualizadoEn: datos.actualizadoEn || new Date().toISOString()
@@ -257,7 +247,6 @@ export const generarSabados = (fechaInicio, fechaFin, cronogramaPrevio = []) => 
   while (actual <= fin) {
     const fecha = formatearFechaCorta(actual)
     const existente = cronogramaPrevio.find((s) => s.fecha === fecha)
-    const base = crearProgramaBase()
 
     semanas.push({
       fecha,
@@ -265,12 +254,7 @@ export const generarSabados = (fechaInicio, fechaFin, cronogramaPrevio = []) => 
       actividad: existente?.actividad ?? '',
       cancelado: existente?.cancelado ?? false,
       motivoCancelacion: existente?.motivoCancelacion ?? '',
-      programa: {
-        ...base,
-        ...(existente?.programa ?? {}),
-        asistencia: { ...base.asistencia, ...(existente?.programa?.asistencia ?? {}) },
-        evaluacion: { ...base.evaluacion, ...(existente?.programa?.evaluacion ?? {}) }
-      }
+      programa: combinarPrograma(existente?.programa)
     })
     actual.setDate(actual.getDate() + 7)
   }

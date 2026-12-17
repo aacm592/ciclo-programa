@@ -4,52 +4,32 @@ import GlassInput from '../common/GlassInput.vue'
 import IconButton from '../common/IconButton.vue'
 
 const store = useCicloStore()
+
+const COLUMNAS = [
+  { titulo: 'DIAGNÓSTICO', clave: 'diagnosticos', placeholder: 'Problema detectado...', agregar: () => store.agregarDiagnostico(), eliminar: (id) => store.eliminarDiagnostico(id) },
+  { titulo: 'ÉNFASIS', clave: 'enfasis', placeholder: 'Acción para solucionarlo...', agregar: () => store.agregarEnfasis(), eliminar: (id) => store.eliminarEnfasis(id) }
+]
 </script>
 
 <template>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-    <!-- Columna Diagnóstico -->
-    <div>
+    <div v-for="col in COLUMNAS" :key="col.clave">
       <div class="flex items-center justify-between mb-4">
-        <h4 class="font-display font-bold text-morado tracking-wide">DIAGNÓSTICO</h4>
-        <IconButton action="add" @click="store.agregarDiagnostico" />
+        <h4 class="font-display font-bold text-morado tracking-wide">{{ col.titulo }}</h4>
+        <IconButton action="add" @click="col.agregar" />
       </div>
       <div class="space-y-3">
         <div
-          v-for="(diag, index) in store.diagnosticos"
-          :key="diag.id"
+          v-for="(item, index) in store[col.clave]"
+          :key="item.id"
           class="flex gap-2 items-start"
         >
           <span class="mt-2.5 text-sm font-bold text-jade">{{ index + 1 }}.</span>
-          <GlassInput v-model="diag.texto" placeholder="Problema detectado..." class="flex-1" />
+          <GlassInput v-model="item.texto" :placeholder="col.placeholder" class="flex-1" />
           <IconButton
-            v-if="store.diagnosticos.length > 3"
+            v-if="store[col.clave].length > 3"
             action="remove"
-            @click="store.eliminarDiagnostico(diag.id)"
-            class="mt-1"
-          />
-        </div>
-      </div>
-    </div>
-
-    <!-- Columna Énfasis -->
-    <div>
-      <div class="flex items-center justify-between mb-4">
-        <h4 class="font-display font-bold text-morado tracking-wide">ÉNFASIS</h4>
-        <IconButton action="add" @click="store.agregarEnfasis" />
-      </div>
-      <div class="space-y-3">
-        <div v-for="(enf, index) in store.enfasis" :key="enf.id" class="flex gap-2 items-start">
-          <span class="mt-2.5 text-sm font-bold text-jade">{{ index + 1 }}.</span>
-          <GlassInput
-            v-model="enf.texto"
-            placeholder="Acción para solucionarlo..."
-            class="flex-1"
-          />
-          <IconButton
-            v-if="store.enfasis.length > 3"
-            action="remove"
-            @click="store.eliminarEnfasis(enf.id)"
+            @click="col.eliminar(item.id)"
             class="mt-1"
           />
         </div>

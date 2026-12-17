@@ -51,12 +51,6 @@ const toggleMenu = (label) => {
 
 const vista = computed(() => vistas[store.vistaActual] ?? vistas.landing)
 
-const fondo = computed(() =>
-  isDarkMode.value
-    ? { backgroundImage: 'url(./bg-landing.jpeg)' }
-    : { backgroundColor: '#f8fafc', backgroundImage: 'url(./bg-light.jpeg)' }
-)
-
 const ejecutar = (accion) => {
   menuAbierto.value = null
   accion.run({ store, abrirModalPDF, exportarExcel })
@@ -64,10 +58,20 @@ const ejecutar = (accion) => {
 </script>
 
 <template>
-  <div
-    class="min-h-screen bg-cover bg-center bg-fixed transition-colors duration-500 p-6 md:p-10"
-    :style="fondo"
-  >
+  <div class="relative isolate min-h-screen p-6 md:p-10">
+    <div
+      aria-hidden="true"
+      class="no-print fixed inset-0 -z-10 bg-[#f8fafc] bg-cover bg-center pointer-events-none"
+      style="background-image: url(./bg-light.jpeg)"
+    />
+    <div
+      aria-hidden="true"
+      :class="[
+        'no-print fixed inset-0 -z-10 bg-[#0f172a] bg-cover bg-center pointer-events-none transition-opacity duration-500 ease-in-out motion-reduce:transition-none',
+        isDarkMode ? 'opacity-100' : 'opacity-0'
+      ]"
+      style="background-image: url(./bg-landing.jpeg)"
+    />
     <div class="max-w-6xl mx-auto space-y-8">
       <AppNavbar />
 

@@ -17,7 +17,8 @@ import {
   generarSabados,
   crearPlantillaHorario,
   esHorarioPlantilla,
-  esHorarioVacio
+  esHorarioVacio,
+  formatearResumenCiclo
 } from './cicloUtils'
 
 const clonar = (valor) => JSON.parse(JSON.stringify(valor))
@@ -206,22 +207,19 @@ export const useCicloStore = defineStore('ciclo', () => {
     vistaActual.value = 'moduloB'
   }
 
-  const seleccionarCiclo = (id, vistaDestino = null) => {
-    const encontrado = ciclos.value.find((c) => c.id === id)
-    if (!encontrado) return
-
+  const aplicarCiclo = (datos, vistaDestino = null) => {
     cargandoCiclo = true
-    cicloActivoId.value = encontrado.id
-    storage.escribir(CLAVE_CICLO_ACTIVO, encontrado.id)
+    cicloActivoId.value = datos?.id ?? null
+    storage.escribir(CLAVE_CICLO_ACTIVO, cicloActivoId.value)
 
-    rama.value = encontrado.rama
-    encabezado.value = clonar(encontrado.encabezado)
-    diagnosticos.value = clonar(encontrado.diagnosticos)
-    enfasis.value = clonar(encontrado.enfasis)
-    juegoDemocratico.value = encontrado.juegoDemocratico || ''
-    actividadesSeleccionadas.value = clonar(encontrado.actividadesSeleccionadas)
-    usarPlantillaHorario.value = encontrado.usarPlantillaHorario ?? true
-    cronograma.value = clonar(encontrado.cronograma)
+    rama.value = datos?.rama ?? ''
+    encabezado.value = datos ? clonar(datos.encabezado) : crearEncabezadoBase()
+    diagnosticos.value = datos ? clonar(datos.diagnosticos) : crearFilasBase()
+    enfasis.value = datos ? clonar(datos.enfasis) : crearFilasBase()
+    juegoDemocratico.value = datos?.juegoDemocratico || ''
+    actividadesSeleccionadas.value = datos ? clonar(datos.actividadesSeleccionadas) : ['', '', '']
+    usarPlantillaHorario.value = datos?.usarPlantillaHorario ?? true
+    cronograma.value = datos ? clonar(datos.cronograma) : []
     fechaInvalida.value = false
     errorGenerarSemanas.value = ''
 
@@ -231,22 +229,20 @@ export const useCicloStore = defineStore('ciclo', () => {
     })
   }
 
+  const seleccionarCiclo = (id, vistaDestino = null) => {
+    const encontrado = ciclos.value.find((c) => c.id === id)
+    if (encontrado) aplicarCiclo(encontrado, vistaDestino)
+  }
+
   const crearNuevoCiclo = (nuevaRama, sobrescribir = false) => {
     const nuevo = crearCicloBase(nuevaRama)
-
-    if (sobrescribir && cicloActivoId.value) {
-      const idx = ciclos.value.findIndex((c) => c.id === cicloActivoId.value)
-      if (idx !== -1) {
-        ciclos.value[idx] = nuevo
-      } else {
-        ciclos.value.unshift(nuevo)
-      }
-    } else {
-      ciclos.value.unshift(nuevo)
-    }
+    const idx = sobrescribir && cicloActivoId.value
+      ? ciclos.value.findIndex((c) => c.id === cicloActivoId.value)
+      : -1
+    if (idx !== -1) ciclos.value[idx] = nuevo
+    else ciclos.value.unshift(nuevo)
 
     storage.escribir(CLAVE_CICLOS, ciclos.value)
-    usarPlantillaHorario.value = true
     seleccionarCiclo(nuevo.id, 'moduloA')
   }
 
@@ -255,28 +251,8 @@ export const useCicloStore = defineStore('ciclo', () => {
     storage.escribir(CLAVE_CICLOS, ciclos.value)
 
     if (cicloActivoId.value !== id) return
-    if (ciclos.value.length > 0) {
-      seleccionarCiclo(ciclos.value[0].id)
-      return
-    }
-
-    cargandoCiclo = true
-    cicloActivoId.value = null
-    storage.escribir(CLAVE_CICLO_ACTIVO, null)
-    rama.value = ''
-    encabezado.value = crearEncabezadoBase()
-    diagnosticos.value = crearFilasBase()
-    enfasis.value = crearFilasBase()
-    juegoDemocratico.value = ''
-    actividadesSeleccionadas.value = ['', '', '']
-    usarPlantillaHorario.value = true
-    cronograma.value = []
-    fechaInvalida.value = false
-    errorGenerarSemanas.value = ''
-    vistaActual.value = 'landing'
-    nextTick(() => {
-      cargandoCiclo = false
-    })
+    if (ciclos.value.length > 0) seleccionarCiclo(ciclos.value[0].id)
+    else aplicarCiclo(null, 'landing')
   }
 
   const exportarCicloJSON = () => {
@@ -284,27 +260,7 @@ export const useCicloStore = defineStore('ciclo', () => {
     const payload = { tipo: 'kairos_ciclo', version: 1, ciclo: clonar(cicloActivo.value) }
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
-
-    const MESES_MIN = [
-      'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-      'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
-    ]
-    const unidad = (encabezado.value.tropa || 'Unidad').trim()
-    const numLimpio = String(encabezado.value.cicloNumero || '')
-      .replace(/^(ciclo\s*)?#?\s*/i, '')
-      .trim()
-    const num = numLimpio ? ` #${numLimpio}` : ''
-
-    let periodo = ''
-    if (encabezado.value.fechaInicio && encabezado.value.fechaFin) {
-      const fIni = new Date(`${encabezado.value.fechaInicio}T12:00:00`)
-      const fFin = new Date(`${encabezado.value.fechaFin}T12:00:00`)
-      if (!isNaN(fIni) && !isNaN(fFin)) {
-        periodo = ` (${MESES_MIN[fIni.getMonth()]} - ${MESES_MIN[fFin.getMonth()]} ${fFin.getFullYear()})`
-      }
-    }
-
-    const nombreArchivo = `${unidad}${num}${periodo}`.replace(/[\\/:*?"<>|.]/g, '').trim()
+    const nombreArchivo = formatearResumenCiclo(encabezado.value).replace(/[\\/:*?"<>|.]/g, '').trim()
 
     const a = document.createElement('a')
     a.href = url

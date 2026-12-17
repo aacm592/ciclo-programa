@@ -1,5 +1,5 @@
 import autoTable from 'jspdf-autotable'
-import { agruparPorMes, formatearResponsables } from '../stores/cicloUtils'
+import { agruparPorMes, formatearResponsables, PREGUNTAS_EVALUACION } from '../stores/cicloUtils'
 
 const COLOR_CUADERNILLO = [128, 53, 13] // #80350D
 
@@ -162,13 +162,6 @@ const CAMPOS_ASISTENCIA = [
   ['N° de dirigentes', 'dirigentes']
 ]
 
-const PREGUNTAS_EVALUACION = [
-  ['¿Se cumplió el programa?', 'cumplePrograma'],
-  ['¿Se cumplió el objetivo de la actividad principal?', 'cumpleObjetivo'],
-  ['¿Se logró contribuir al desarrollo de los objetivos?', 'contribuyeObjetivos'],
-  ['¿Las actividades guardaron coherencia con el énfasis?', 'coherenciaEnfasis']
-]
-
 /**
  * Módulo C: Planificación y Evaluación de Reuniones (1 reunión por página horizontal)
  */
@@ -284,9 +277,9 @@ export function generarModuloC(doc, store) {
       },
       body: [
         [cab('Evaluación de la Reunión', { colSpan: 3 })],
-        ...PREGUNTAS_EVALUACION.map(([pregunta, clave], i) => [
-          cab(pregunta),
-          evalR[clave] || 'Si / No / Parcial',
+        ...PREGUNTAS_EVALUACION.map(({ label, key }, i) => [
+          cab(label),
+          evalR[key] || 'Si / No / Parcial',
           ...(i === 0 ? [{ content: `Evaluación:\n${evalR.narrativa || ''}`, rowSpan: 4 }] : [])
         ])
       ]

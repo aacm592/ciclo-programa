@@ -1,6 +1,6 @@
 <script setup>
 import { useCicloStore } from '../../stores/cicloStore'
-import { generarId } from '../../stores/cicloUtils'
+import { crearFilaHorario } from '../../stores/cicloUtils'
 import IconTrash from '../common/IconTrash.vue'
 
 const props = defineProps({
@@ -31,17 +31,8 @@ const recalcularHorarios = (indexActual) => {
 
 const agregarFila = () => {
   const ultima = props.horario[props.horario.length - 1]
-  const proximaHora = ultima?.hora && ultima.duracion ? sumarMinutos(ultima.hora, ultima.duracion) : ''
-
-  props.horario.push({
-    id: generarId(),
-    hora: proximaHora,
-    duracion: 15,
-    actividad: '',
-    materiales: '',
-    responsables: '',
-    observaciones: ''
-  })
+  const hora = ultima?.hora && ultima.duracion ? sumarMinutos(ultima.hora, ultima.duracion) : ''
+  props.horario.push(crearFilaHorario({ hora }))
 }
 
 const eliminarFila = (index) => {
