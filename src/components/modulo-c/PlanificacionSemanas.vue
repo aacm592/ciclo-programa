@@ -26,7 +26,7 @@ const reunion = computed(() => reuniones.value[indiceActivo.value] ?? null)
   </p>
 
   <div v-else class="semanas">
-    <!-- Pestañas de navegación -->
+      <!-- Barra superior: pestañas + botón de plantilla -->
     <nav class="semanas__tabs scrollbar-horizontal" aria-label="Planificación de reuniones">
       <button
         v-for="(item, index) in reuniones"

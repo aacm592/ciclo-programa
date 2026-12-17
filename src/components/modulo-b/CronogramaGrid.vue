@@ -14,41 +14,57 @@ const mesesAgrupados = computed(() => agruparPorMes(store.cronograma))
     No hay sábados generados en el cronograma. Define las fechas en el Módulo A.
   </p>
 
-  <div v-else class="cronograma">
-    <section v-for="grupo in mesesAgrupados" :key="grupo.mes" class="cronograma__mes">
-      <h3 class="cronograma__mes-titulo">{{ grupo.mes }}</h3>
-
-      <article
-        v-for="sabado in grupo.sabados"
-        :key="sabado.fecha"
-        class="sabado"
-        :class="{ 'sabado--cancelado': sabado.cancelado }"
-      >
-        <header class="sabado__cabecera">
-          <p class="sabado__fecha">{{ sabado.fecha }}</p>
-          <button type="button" class="sabado__toggle" @click="sabado.cancelado = !sabado.cancelado">
-            {{ sabado.cancelado ? 'Restaurar' : 'Cancelar reunión' }}
-          </button>
-        </header>
-
-        <GlassTextarea
-          v-if="!sabado.cancelado"
-          v-model="sabado.actividad"
-          placeholder="Actividad / Objetivo..."
-          :rows="3"
+  <div v-else class="space-y-3">
+    <div class="flex justify-end">
+      <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+        <input
+          v-model="store.usarPlantillaHorario"
+          type="checkbox"
+          class="h-4 w-4 rounded accent-jade cursor-pointer"
         />
+        <span class="text-sm font-bold text-morado dark:text-white">
+          Usar plantilla de horario
+        </span>
+      </label>
+    </div>
 
-        <div v-else class="sabado__motivo">
-          <span class="sabado__motivo-label">Sin Actividad</span>
-          <input
-            v-model="sabado.motivoCancelacion"
-            type="text"
-            placeholder="Motivo (ej. Campamento, feriado...)"
-            class="sabado__motivo-input"
+
+    <div class="cronograma">
+      <section v-for="grupo in mesesAgrupados" :key="grupo.mes" class="cronograma__mes">
+        <h3 class="cronograma__mes-titulo">{{ grupo.mes }}</h3>
+
+        <article
+          v-for="sabado in grupo.sabados"
+          :key="sabado.fecha"
+          class="sabado"
+          :class="{ 'sabado--cancelado': sabado.cancelado }"
+        >
+          <header class="sabado__cabecera">
+            <p class="sabado__fecha">{{ sabado.fecha }}</p>
+            <button type="button" class="sabado__toggle" @click="sabado.cancelado = !sabado.cancelado">
+              {{ sabado.cancelado ? 'Restaurar' : 'Cancelar reunión' }}
+            </button>
+          </header>
+
+          <GlassTextarea
+            v-if="!sabado.cancelado"
+            v-model="sabado.actividad"
+            placeholder="Actividad / Objetivo..."
+            :rows="3"
           />
-        </div>
-      </article>
-    </section>
+
+          <div v-else class="sabado__motivo">
+            <span class="sabado__motivo-label">Sin Actividad</span>
+            <input
+              v-model="sabado.motivoCancelacion"
+              type="text"
+              placeholder="Motivo (ej. Campamento, feriado...)"
+              class="sabado__motivo-input"
+            />
+          </div>
+        </article>
+      </section>
+    </div>
   </div>
 </template>
 

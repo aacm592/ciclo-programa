@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+import { defineStore, acceptHMRUpdate } from 'pinia'
 import { ref, computed, watch, nextTick } from 'vue'
 import {
   CLAVE_ESTADO,
@@ -10,10 +10,14 @@ import {
   generarId,
   crearEncabezadoBase,
   crearFilasBase,
+  crearHorarioBase,
   crearCicloBase,
   normalizarCiclo,
   storage,
-  generarSabados
+  generarSabados,
+  crearPlantillaHorario,
+  esHorarioPlantilla,
+  esHorarioVacio
 } from './cicloUtils'
 
 const clonar = (valor) => JSON.parse(JSON.stringify(valor))
@@ -80,6 +84,7 @@ export const useCicloStore = defineStore('ciclo', () => {
   const actividadesSeleccionadas = ref(inicial ? clonar(inicial.actividadesSeleccionadas) : ['', '', ''])
   const cronograma = ref(inicial ? clonar(inicial.cronograma) : [])
   const errorGenerarSemanas = ref('')
+  const usarPlantillaHorario = ref(inicial?.usarPlantillaHorario ?? true)
   const fechaInvalida = ref(false)
   const ERROR_FECHA_INVALIDA = 'La fecha ingresada no existe en el calendario (verifica el día del mes).'
   // Set: versiones anteriores permitían nombres repetidos
@@ -98,7 +103,7 @@ export const useCicloStore = defineStore('ciclo', () => {
 
   // Persistencia automática (solo si existe un ciclo creado o con datos)
   watch(
-    [encabezado, diagnosticos, enfasis, juegoDemocratico, actividadesSeleccionadas, cronograma, rama],
+    [encabezado, diagnosticos, enfasis, juegoDemocratico, actividadesSeleccionadas, cronograma, rama, usarPlantillaHorario],
     () => {
       if (cargandoCiclo || !cicloActivoId.value) return
       const idx = ciclos.value.findIndex((c) => c.id === cicloActivoId.value)
@@ -112,6 +117,7 @@ export const useCicloStore = defineStore('ciclo', () => {
         enfasis: clonar(enfasis.value),
         juegoDemocratico: juegoDemocratico.value,
         actividadesSeleccionadas: clonar(actividadesSeleccionadas.value),
+        usarPlantillaHorario: usarPlantillaHorario.value,
         cronograma: clonar(cronograma.value),
         actualizadoEn: new Date().toISOString()
       }
@@ -125,6 +131,30 @@ export const useCicloStore = defineStore('ciclo', () => {
   watch([() => encabezado.value.fechaInicio, () => encabezado.value.fechaFin], ([inicio, fin]) => {
     if (inicio && fin && !fechaInvalida.value) errorGenerarSemanas.value = ''
   })
+
+  const sincronizarPlantillaHorario = () => {
+    for (const reunion of cronograma.value) {
+      if (!reunion.programa) continue
+      if (usarPlantillaHorario.value) {
+        if (esHorarioVacio(reunion.programa.horario)) {
+          reunion.programa.horario = crearPlantillaHorario()
+        }
+      } else if (esHorarioPlantilla(reunion.programa.horario)) {
+        reunion.programa.horario = crearHorarioBase()
+      }
+    }
+  }
+
+  watch(usarPlantillaHorario, () => {
+    if (!cargandoCiclo) sincronizarPlantillaHorario()
+  })
+
+  watch(vistaActual, (nuevaVista) => {
+    if (nuevaVista === 'moduloB' || nuevaVista === 'moduloC') {
+      sincronizarPlantillaHorario()
+    }
+  })
+
 
   const marcarFechaInvalida = (invalida, mostrarError = false) => {
     fechaInvalida.value = invalida
@@ -172,6 +202,7 @@ export const useCicloStore = defineStore('ciclo', () => {
     errorGenerarSemanas.value = error || ''
     if (error) return
     cronograma.value = semanas
+    sincronizarPlantillaHorario()
     vistaActual.value = 'moduloB'
   }
 
@@ -189,6 +220,7 @@ export const useCicloStore = defineStore('ciclo', () => {
     enfasis.value = clonar(encontrado.enfasis)
     juegoDemocratico.value = encontrado.juegoDemocratico || ''
     actividadesSeleccionadas.value = clonar(encontrado.actividadesSeleccionadas)
+    usarPlantillaHorario.value = encontrado.usarPlantillaHorario ?? true
     cronograma.value = clonar(encontrado.cronograma)
     fechaInvalida.value = false
     errorGenerarSemanas.value = ''
@@ -214,6 +246,7 @@ export const useCicloStore = defineStore('ciclo', () => {
     }
 
     storage.escribir(CLAVE_CICLOS, ciclos.value)
+    usarPlantillaHorario.value = true
     seleccionarCiclo(nuevo.id, 'moduloA')
   }
 
@@ -236,6 +269,7 @@ export const useCicloStore = defineStore('ciclo', () => {
     enfasis.value = crearFilasBase()
     juegoDemocratico.value = ''
     actividadesSeleccionadas.value = ['', '', '']
+    usarPlantillaHorario.value = true
     cronograma.value = []
     fechaInvalida.value = false
     errorGenerarSemanas.value = ''
@@ -347,6 +381,11 @@ export const useCicloStore = defineStore('ciclo', () => {
     importarCicloJSON,
     modalOpcionesAbierto,
     dirigentesPorRama,
-    crearNuevoCiclo
+    crearNuevoCiclo,
+    usarPlantillaHorario
   }
 })
+
+if (import.meta.hot) {
+  import.meta.hot.accept(acceptHMRUpdate(useCicloStore, import.meta.hot))
+}

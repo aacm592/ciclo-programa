@@ -72,21 +72,80 @@ export const crearAsistenciaBase = () => ({
   dirigentes: 0
 })
 
+const PLANTILLA_HORARIO = [
+  { hora: '15:00', duracion: 10, actividad: 'Formación inicial e iza de bandera' },
+  { hora: '15:10', duracion: 5,  actividad: 'Canción:' },
+  { hora: '15:15', duracion: 20, actividad: 'Juego:' },
+  { hora: '15:35', duracion: 30, actividad: 'Módulo formativo:' },
+  { hora: '16:05', duracion: 30, actividad: 'Juego:' },
+  { hora: '16:35', duracion: 30, actividad: 'Módulo formativo:' },
+  { hora: '17:05', duracion: 25, actividad: 'Juego:' },
+  { hora: '17:30', duracion: 15, actividad: 'Reflexión del día y cierre de reunión' },
+  { hora: '17:45', duracion: 15, actividad: 'Cierre de reunión' }
+]
+
+export const crearHorarioBase = () => [
+  {
+    id: generarId(),
+    hora: '15:00',
+    duracion: 15,
+    actividad: 'Formación inicial',
+    materiales: '',
+    responsables: '',
+    observaciones: ''
+  }
+]
+
+export const crearPlantillaHorario = () =>
+  PLANTILLA_HORARIO.map((f, i) => ({
+    id: generarId() + i,
+    hora: f.hora,
+    duracion: f.duracion,
+    actividad: f.actividad,
+    materiales: '',
+    responsables: '',
+    observaciones: ''
+  }))
+
+export const esHorarioPlantilla = (horario = []) =>
+  Array.isArray(horario) &&
+  horario.length === PLANTILLA_HORARIO.length &&
+  PLANTILLA_HORARIO.every((esperado, i) => {
+    const fila = horario[i]
+    return (
+      fila?.hora === esperado.hora &&
+      Number(fila?.duracion) === esperado.duracion &&
+      String(fila?.actividad || '').trim() === esperado.actividad &&
+      !String(fila?.materiales || '').trim() &&
+      !String(fila?.responsables || '').trim() &&
+      !String(fila?.observaciones || '').trim()
+    )
+  })
+
+export const esHorarioVacio = (horario = []) => {
+  if (!Array.isArray(horario) || horario.length === 0) return true
+  if (horario.length > 1) return false
+
+  const fila = horario[0]
+  const actividad = String(fila?.actividad || '').trim()
+  const sinExtras =
+    !String(fila?.materiales || '').trim() &&
+    !String(fila?.responsables || '').trim() &&
+    !String(fila?.observaciones || '').trim()
+
+  return (
+    sinExtras &&
+    (!actividad || actividad === 'Formación inicial') &&
+    (!fila?.hora || fila.hora === '15:00') &&
+    (fila?.duracion === '' || fila?.duracion == null || Number(fila.duracion) === 15)
+  )
+}
+
 const crearProgramaBase = () => ({
   responsables: [],
   responsablesOtro: '',
   objetivo: '',
-  horario: [
-    {
-      id: 1,
-      hora: '15:00',
-      duracion: 15,
-      actividad: 'Formación inicial',
-      materiales: '',
-      responsables: '',
-      observaciones: ''
-    }
-  ],
+  horario: crearHorarioBase(),
   nota: '',
   objetivosEducativos: [
     { id: 1, area: '', media: '', tardia: '' },
@@ -105,6 +164,7 @@ export const crearCicloBase = (rama = RAMA_DEFAULT) => ({
   enfasis: crearFilasBase(),
   juegoDemocratico: '',
   actividadesSeleccionadas: ['', '', ''],
+  usarPlantillaHorario: true,
   cronograma: [],
   actualizadoEn: new Date().toISOString()
 })
@@ -160,6 +220,7 @@ export const normalizarCiclo = (datos, forzarNuevoId = false) => {
     actividadesSeleccionadas: Array.isArray(datos.actividadesSeleccionadas)
       ? datos.actividadesSeleccionadas
       : base.actividadesSeleccionadas,
+    usarPlantillaHorario: datos.usarPlantillaHorario ?? true,
     cronograma: cronogramaNormalizado,
     actualizadoEn: datos.actualizadoEn || new Date().toISOString()
   }
