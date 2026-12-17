@@ -64,6 +64,10 @@
     box-shadow: 0 0 0 3px rgba(6, 143, 99, 0.15);
     outline: 2px solid transparent;
   }
+
+  &:invalid:not(:focus) {
+    border-color: #f43f5e;
+  }
 }
 
 @utility scrollbar-horizontal {

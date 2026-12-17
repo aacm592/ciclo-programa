@@ -35,6 +35,34 @@ const cargarCiclosIniciales = () => {
   return []
 }
 
+const crearDirigentesBase = () => ({
+  lobatos: [],
+  exploradores: [],
+  pioneros: [],
+  rovers: []
+})
+
+const cargarDirigentesPorRama = (ramaInicial) => {
+  const guardado = storage.leer(CLAVE_DIRIGENTES)
+  const base = crearDirigentesBase()
+
+  // Migración desde el formato antiguo (array plano)
+  if (Array.isArray(guardado)) {
+    const destino = ramaInicial && base[ramaInicial] ? ramaInicial : RAMA_DEFAULT
+    base[destino] = [...new Set(guardado)]
+    storage.escribir(CLAVE_DIRIGENTES, base)
+    return base
+  }
+
+  if (guardado && typeof guardado === 'object') {
+    for (const key of Object.keys(base)) {
+      if (Array.isArray(guardado[key])) base[key] = [...new Set(guardado[key])]
+    }
+  }
+  return base
+}
+
+
 export const useCicloStore = defineStore('ciclo', () => {
   const ciclos = ref(cargarCiclosIniciales())
   const idGuardado = storage.leer(CLAVE_CICLO_ACTIVO)
@@ -52,8 +80,16 @@ export const useCicloStore = defineStore('ciclo', () => {
   const actividadesSeleccionadas = ref(inicial ? clonar(inicial.actividadesSeleccionadas) : ['', '', ''])
   const cronograma = ref(inicial ? clonar(inicial.cronograma) : [])
   const errorGenerarSemanas = ref('')
+  const fechaInvalida = ref(false)
+  const ERROR_FECHA_INVALIDA = 'La fecha ingresada no existe en el calendario (verifica el día del mes).'
   // Set: versiones anteriores permitían nombres repetidos
-  const dirigentes = ref([...new Set(storage.leer(CLAVE_DIRIGENTES, []))])
+  const dirigentesPorRama = ref(cargarDirigentesPorRama(inicial?.rama))
+  const dirigentes = computed(() =>
+    rama.value
+      ? (dirigentesPorRama.value[rama.value] ?? [])
+      : Object.values(dirigentesPorRama.value).flat()
+  )
+
 
   // Getters
   const cicloActivo = computed(() => ciclos.value.find((c) => c.id === cicloActivoId.value) ?? null)
@@ -84,20 +120,30 @@ export const useCicloStore = defineStore('ciclo', () => {
     { deep: true }
   )
 
-  watch(dirigentes, (val) => storage.escribir(CLAVE_DIRIGENTES, val), { deep: true })
+  watch(dirigentesPorRama, (val) => storage.escribir(CLAVE_DIRIGENTES, val), { deep: true })
 
   watch([() => encabezado.value.fechaInicio, () => encabezado.value.fechaFin], ([inicio, fin]) => {
-    if (inicio && fin) errorGenerarSemanas.value = ''
+    if (inicio && fin && !fechaInvalida.value) errorGenerarSemanas.value = ''
   })
 
-  // Acciones
-  const agregarDirigente = (nombre) => {
-    const n = nombre.trim()
-    if (n && !dirigentes.value.includes(n)) dirigentes.value.push(n)
+  const marcarFechaInvalida = (invalida, mostrarError = false) => {
+    fechaInvalida.value = invalida
+    if (invalida && mostrarError) errorGenerarSemanas.value = ERROR_FECHA_INVALIDA
+    else if (!invalida && errorGenerarSemanas.value === ERROR_FECHA_INVALIDA) errorGenerarSemanas.value = ''
   }
 
-  const eliminarDirigente = (nombre) => {
-    dirigentes.value = dirigentes.value.filter((d) => d !== nombre)
+  // Acciones
+  const agregarDirigente = (nombre, ramaObjetivo = rama.value || RAMA_DEFAULT) => {
+  const n = nombre.trim()
+  const lista = dirigentesPorRama.value[ramaObjetivo]
+    if (n && lista && !lista.includes(n)) lista.push(n)
+  }
+
+  const eliminarDirigente = (nombre, ramaObjetivo = rama.value || RAMA_DEFAULT) => {
+    if (!dirigentesPorRama.value[ramaObjetivo]) return
+    dirigentesPorRama.value[ramaObjetivo] = dirigentesPorRama.value[ramaObjetivo].filter((d) => d !== nombre)
+
+    if (ramaObjetivo !== rama.value) return
     for (const { programa } of cronograma.value) {
       if (!programa) continue
       programa.responsables = (programa.responsables ?? []).filter((r) => r !== nombre)
@@ -107,12 +153,17 @@ export const useCicloStore = defineStore('ciclo', () => {
     }
   }
 
+
   const agregarFila = (lista) => lista.value.push({ id: generarId(), texto: '' })
   const eliminarFila = (lista, id) => {
     if (lista.value.length > MIN_FILAS) lista.value = lista.value.filter((item) => item.id !== id)
   }
 
   const generarSemanas = () => {
+    if (fechaInvalida.value) {
+      errorGenerarSemanas.value = ERROR_FECHA_INVALIDA
+      return
+    }
     const { semanas, error } = generarSabados(
       encabezado.value.fechaInicio,
       encabezado.value.fechaFin,
@@ -139,6 +190,7 @@ export const useCicloStore = defineStore('ciclo', () => {
     juegoDemocratico.value = encontrado.juegoDemocratico || ''
     actividadesSeleccionadas.value = clonar(encontrado.actividadesSeleccionadas)
     cronograma.value = clonar(encontrado.cronograma)
+    fechaInvalida.value = false
     errorGenerarSemanas.value = ''
 
     if (vistaDestino) vistaActual.value = vistaDestino
@@ -185,6 +237,8 @@ export const useCicloStore = defineStore('ciclo', () => {
     juegoDemocratico.value = ''
     actividadesSeleccionadas.value = ['', '', '']
     cronograma.value = []
+    fechaInvalida.value = false
+    errorGenerarSemanas.value = ''
     vistaActual.value = 'landing'
     nextTick(() => {
       cargandoCiclo = false
@@ -273,6 +327,7 @@ export const useCicloStore = defineStore('ciclo', () => {
     vistaActual,
     cronograma,
     errorGenerarSemanas,
+    marcarFechaInvalida,
     dirigentes,
     tieneCicloCreado,
     reunionesValidas,
@@ -291,6 +346,7 @@ export const useCicloStore = defineStore('ciclo', () => {
     exportarCicloJSON,
     importarCicloJSON,
     modalOpcionesAbierto,
+    dirigentesPorRama,
     crearNuevoCiclo
   }
 })

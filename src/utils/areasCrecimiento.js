@@ -12,8 +12,8 @@ export const RAMAS = Object.freeze([
     id: 'lobatos',
     nombre: 'Lobatos',
     etapas: [
-      { clave: 'media', etiqueta: 'Cachorros' },
-      { clave: 'tardia', etiqueta: 'Lobatos' }
+      { clave: 'media', etiqueta: 'Pata tierna - Saltador' },
+      { clave: 'tardia', etiqueta: 'Rastreador - Cazador' }
     ]
   },
   {
@@ -28,16 +28,16 @@ export const RAMAS = Object.freeze([
     id: 'pioneros',
     nombre: 'Pioneros',
     etapas: [
-      { clave: 'media', etiqueta: 'Etapa 1' },
-      { clave: 'tardia', etiqueta: 'Etapa 2' }
+      { clave: 'media', etiqueta: 'Adolescencia' },
+      { clave: 'tardia', etiqueta: 'Adolescencia' }
     ]
   },
   {
     id: 'rovers',
     nombre: 'Rovers',
     etapas: [
-      { clave: 'media', etiqueta: 'Horquilla' },
-      { clave: 'tardia', etiqueta: 'Encuentro' }
+      { clave: 'media', etiqueta: 'Juventud' },
+      { clave: 'tardia', etiqueta: 'Juventud' }
     ]
   }
 ])
