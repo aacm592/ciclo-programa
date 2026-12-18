@@ -8,7 +8,7 @@ const resolverTemaInicial = () => {
     const guardado = localStorage.getItem(STORAGE_KEY)
     if (guardado !== null) return guardado === 'dark'
   } catch {}
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
+  return false
 }
 
 // Estado singleton compartido por toda la aplicación
