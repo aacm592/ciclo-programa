@@ -99,7 +99,7 @@ const reunion = computed(() => reuniones.value[indiceActivo.value] ?? null)
 }
 
 .semanas__tab {
-  @apply whitespace-nowrap px-4 py-2 rounded-t-lg text-sm font-bold cursor-pointer snap-start transition-all;
+  @apply whitespace-nowrap px-4 py-2.5 rounded-t-lg text-sm font-bold cursor-pointer snap-start transition-all;
   @apply bg-white/50 text-morado hover:bg-white/80;
   @apply dark:bg-black/30 dark:text-slate-300 dark:hover:bg-black/40;
 }
@@ -110,11 +110,11 @@ const reunion = computed(() => reuniones.value[indiceActivo.value] ?? null)
 
 /* --- Contenido de la reunión --- */
 .semanas__reunion {
-  @apply flex flex-col gap-8;
+  @apply flex flex-col gap-6 md:gap-8;
 }
 
 .semanas__cabecera {
-  @apply bg-white/40 dark:bg-slate-900/40 border border-white/60 dark:border-white/10 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl transition-colors;
+  @apply bg-white/40 dark:bg-slate-900/50 border border-white/60 dark:border-white/10 grid grid-cols-1 md:grid-cols-2 gap-5 p-4 sm:p-5 rounded-xl transition-colors;
 }
 
 .semanas__titulo-objetivos {

@@ -17,7 +17,7 @@ defineProps({
       v-model="model"
       :type="type"
       :placeholder="placeholder"
-      class="glass-input rounded-xl px-4 py-2.5 text-slate-800 font-sans text-sm placeholder:text-gris-lavanda"
+      class="w-full min-w-0 glass-input rounded-xl px-4 py-2.5 text-slate-800 font-sans text-sm placeholder:text-gris-lavanda"
     />
   </div>
 </template>

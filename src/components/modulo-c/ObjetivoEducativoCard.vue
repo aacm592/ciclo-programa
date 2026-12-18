@@ -31,7 +31,7 @@ const objetivosDelArea = computed(() => objetivosPorRama[rama.value.id][props.ob
         <select
           v-model="objetivo.area"
           @change="cambiarArea"
-          class="w-full bg-white/70 dark:bg-black/30 border border-gris-lavanda/30 dark:border-white/10 rounded-xl px-3 py-2 pr-8 text-slate-800 dark:text-slate-200 font-sans text-sm outline-none focus:ring-2 focus:ring-jade/30 transition-all cursor-pointer appearance-none"
+          class="w-full min-w-0 bg-white/70 dark:bg-black/30 border border-gris-lavanda/30 dark:border-white/10 rounded-xl px-3 py-2.5 pr-8 text-slate-800 dark:text-slate-200 font-sans text-sm outline-none focus:ring-2 focus:ring-jade/30 transition-all cursor-pointer appearance-none"
         >
           <option value="" disabled>Selecciona un área...</option>
           <option v-for="area in areasCrecimiento" :key="area" :value="area">
@@ -51,7 +51,7 @@ const objetivosDelArea = computed(() => objetivosPorRama[rama.value.id][props.ob
         <select
           v-model="objetivo[etapa.clave]"
           :disabled="!objetivosDelArea"
-          class="w-full bg-white/70 dark:bg-black/30 border border-gris-lavanda/30 dark:border-white/10 rounded-lg p-2 pr-8 text-xs text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-jade outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed appearance-none cursor-pointer"
+          class="w-full min-w-0 bg-white/70 dark:bg-black/30 border border-gris-lavanda/30 dark:border-white/10 rounded-lg px-3 py-2.5 pr-8 text-xs text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-jade outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed appearance-none cursor-pointer"
         >
           <option value="" disabled>Selecciona objetivo</option>
           <option

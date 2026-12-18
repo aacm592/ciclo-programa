@@ -69,7 +69,7 @@ const confirmarFusion = () => {
       class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in"
     >
       <div
-        class="bg-white/90 dark:bg-slate-900/80 backdrop-blur-xl border border-white dark:border-white/10 rounded-3xl shadow-2xl max-w-md w-full p-6 space-y-5"
+        class="bg-white/90 dark:bg-slate-900/80 backdrop-blur-xl border border-white dark:border-white/10 rounded-3xl shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-5"
       >
         <div class="text-center space-y-1">
           <h3 class="text-xl font-bold font-display text-morado dark:text-white tracking-tight">
@@ -154,10 +154,10 @@ const confirmarFusion = () => {
           </p>
 
           <!-- Acciones del paso 2 -->
-          <div class="flex gap-3 pt-1">
+          <div class="flex flex-col-reverse sm:flex-row gap-3 pt-1">
             <GlassButton
               variant="outline"
-              class="w-1/3 flex items-center justify-center gap-2 dark:border-indigo-400 dark:text-white dark:hover:bg-indigo-400/10"
+              class="w-full sm:w-1/3 flex items-center justify-center gap-2 dark:border-indigo-400 dark:text-white dark:hover:bg-indigo-400/10"
               :disabled="cargando"
               @click="paso = 'seleccion'"
             >
@@ -166,7 +166,7 @@ const confirmarFusion = () => {
 
             <GlassButton
               variant="primary"
-              class="w-2/3 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              class="w-full sm:w-2/3 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               :disabled="cargando || !archivoPdf"
               @click="confirmarFusion"
             >

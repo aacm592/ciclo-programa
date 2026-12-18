@@ -18,19 +18,18 @@ const COLUMNAS = [
         <h4 class="font-display font-bold text-morado tracking-wide">{{ col.titulo }}</h4>
         <IconButton action="add" @click="col.agregar" />
       </div>
-      <div class="space-y-3">
+      <div class="space-y-3.5">
         <div
           v-for="(item, index) in store[col.clave]"
           :key="item.id"
-          class="flex gap-2 items-start"
+          class="flex gap-2.5 items-center"
         >
-          <span class="mt-2.5 text-sm font-bold text-jade">{{ index + 1 }}.</span>
-          <GlassInput v-model="item.texto" :placeholder="col.placeholder" class="flex-1" />
+          <span class="text-sm font-bold text-jade shrink-0 w-5 text-right">{{ index + 1 }}.</span>
+          <GlassInput v-model="item.texto" :placeholder="col.placeholder" class="flex-1 min-w-0" />
           <IconButton
             v-if="store[col.clave].length > 3"
             action="remove"
             @click="col.eliminar(item.id)"
-            class="mt-1"
           />
         </div>
       </div>

@@ -10,6 +10,10 @@ import GlassButton from './components/common/GlassButton.vue'
 import AppNavbar from './components/AppNavbar.vue'
 import ModalExportarPDF from './components/shared/ModalExportarPDF.vue'
 import ModalOpciones from './components/shared/ModalOpciones.vue'
+// Importadas (no en /public) para que viajen dentro del HTML único: en móviles el archivo
+// se abre vía content:// y las rutas relativas a imágenes vecinas no resuelven.
+import bgLight from './assets/bg-light.jpeg'
+import bgDark from './assets/bg-landing.jpeg'
 
 const store = useCicloStore()
 const { isDarkMode } = useTheme()
@@ -58,21 +62,21 @@ const ejecutar = (accion) => {
 </script>
 
 <template>
-  <div class="relative isolate min-h-screen p-6 md:p-10">
+  <div class="relative isolate min-h-dvh px-4 py-5 sm:p-6 md:p-10">
     <div
       aria-hidden="true"
       class="no-print fixed inset-0 -z-10 bg-[#f8fafc] bg-cover bg-center pointer-events-none"
-      style="background-image: url(./bg-light.jpeg)"
+      :style="{ backgroundImage: `url(${bgLight})` }"
     />
     <div
       aria-hidden="true"
       :class="[
-        'no-print fixed inset-0 -z-10 bg-[#0f172a] bg-cover bg-center pointer-events-none transition-opacity duration-500 ease-in-out motion-reduce:transition-none',
+        'no-print fixed inset-0 -z-10 bg-[#0b1120] bg-cover bg-center pointer-events-none transition-opacity duration-500 ease-in-out motion-reduce:transition-none',
         isDarkMode ? 'opacity-100' : 'opacity-0'
       ]"
-      style="background-image: url(./bg-landing.jpeg)"
+      :style="{ backgroundImage: `linear-gradient(rgba(9, 13, 28, 0.5), rgba(9, 13, 28, 0.6)), url(${bgDark})` }"
     />
-    <div class="max-w-6xl mx-auto space-y-8">
+    <div class="max-w-6xl mx-auto space-y-6 md:space-y-8">
       <AppNavbar />
 
       <transition name="fade-slide" mode="out-in">
@@ -83,7 +87,7 @@ const ejecutar = (accion) => {
             </div>
 
             <template #header-actions>
-              <div class="flex gap-3">
+              <div class="flex flex-wrap gap-2.5 sm:gap-3 w-full sm:w-auto [&>*]:flex-1 [&>*]:min-w-[120px] sm:[&>*]:flex-none sm:[&>*]:min-w-0 [&_button]:w-full">
                 <template v-for="accion in vista.acciones" :key="accion.label">
                   <GlassButton v-if="!accion.opciones" :variant="accion.variant" @click="ejecutar(accion)">
                     {{ accion.label }}
@@ -97,7 +101,7 @@ const ejecutar = (accion) => {
                     <div
                       v-if="menuAbierto === accion.label"
                       @mouseleave="menuAbierto = null"
-                      class="absolute right-0 mt-2 w-48 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-xl shadow-lg border border-gris-lavanda/30 dark:border-white/10 z-50 overflow-hidden flex flex-col"
+                      class="absolute right-0 mt-2 w-full min-w-48 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-xl shadow-lg border border-gris-lavanda/30 dark:border-white/10 z-50 overflow-hidden flex flex-col"
                     >
                       <button
                         v-for="opcion in accion.opciones"

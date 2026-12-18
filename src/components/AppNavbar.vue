@@ -35,9 +35,9 @@ const activeIndex = computed(() =>
   store.modalOpcionesAbierto ? 2 : BOTONES_NAV.findIndex((b) => b.activoEn.includes(store.vistaActual))
 )
 const claseBotonIcono = computed(() => [
-  'p-2.5 rounded-full border transition-all cursor-pointer flex items-center justify-center',
+  'size-10 rounded-full border transition-all cursor-pointer flex items-center justify-center shrink-0',
   isDarkMode.value
-    ? 'bg-white/10 hover:bg-white/20 border-white/10 text-white'
+    ? 'bg-white/10 hover:bg-white/20 border-white/15 text-white'
     : 'bg-morado/10 hover:bg-morado/20 border-gris-lavanda/30 text-morado'
 ])
 </script>
@@ -45,14 +45,14 @@ const claseBotonIcono = computed(() => [
 <template>
   <nav
     :class="[
-      'relative z-50 rounded-full px-6 py-3 flex flex-col md:flex-row justify-between items-center gap-4 transition-all duration-300 mb-8',
+      'relative z-50 rounded-3xl md:rounded-full px-4 py-3.5 md:px-6 md:py-3 flex flex-col md:flex-row justify-between items-center gap-3.5 md:gap-4 transition-all duration-300 mb-6 md:mb-8',
       isDarkMode
-        ? 'bg-slate-900/40 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.2)] text-white'
-        : 'bg-white/40 backdrop-blur-xl border border-white/60 shadow-[0_8px_32px_rgba(67,61,149,0.08)] text-morado'
+        ? 'bg-slate-900/75 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.4)] text-white'
+        : 'bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_8px_32px_rgba(67,61,149,0.08)] text-morado'
     ]"
   >
     <!-- Logo y Botón de Tema -->
-    <div class="flex items-center gap-4 pl-2">
+    <div class="flex items-center justify-between md:justify-start gap-4 w-full md:w-auto md:pl-2">
       <!-- BOTÓN HOME -->
       <button
         @click="navegarA('landing')"
@@ -85,13 +85,13 @@ const claseBotonIcono = computed(() => [
 
     <!-- Contenedor de Botones con Burbuja Deslizante -->
     <div
-      :class="['relative grid grid-cols-3 gap-1 p-1.5 rounded-full border text-sm font-semibold transition-colors w-full md:w-auto',
-        isDarkMode ? 'bg-black/40 border-white/5 shadow-inner' : 'bg-white/60 border-gris-lavanda/20 shadow-sm']"
+      :class="['relative grid grid-cols-3 gap-1 p-1 rounded-full border text-xs sm:text-sm font-semibold transition-colors w-full md:w-auto',
+        isDarkMode ? 'bg-black/45 border-white/10 shadow-inner' : 'bg-white/70 border-gris-lavanda/25 shadow-sm']"
     >
       <!-- BURBUJA / INDICADOR DESLIZANTE -->
       <div
         v-if="activeIndex !== -1"
-        class="absolute inset-y-0 left-0 w-1/3 rounded-full transition-all duration-300 ease-out shadow-sm"
+        class="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full transition-all duration-300 ease-out shadow-sm"
         :style="{ transform: `translateX(${activeIndex * 100}%)` }"
         :class="isDarkMode ? 'bg-white/20 border border-white/20 shadow-sm' : 'bg-morado shadow-sm'"
       ></div>
@@ -99,7 +99,7 @@ const claseBotonIcono = computed(() => [
       <button
         v-for="(b, idx) in BOTONES_NAV" :key="b.vista"
         @click="navegarA(b.vista)"
-        :class="['relative z-10 px-5 py-2 rounded-full transition-colors duration-200 cursor-pointer text-center',
+        :class="['relative z-10 px-2 sm:px-5 py-2.5 md:py-2 rounded-full transition-colors duration-200 cursor-pointer text-center leading-tight flex items-center justify-center',
           activeIndex === idx ? 'text-white font-bold'
             : isDarkMode ? 'text-gray-300 hover:text-white' : 'text-morado hover:text-morado/80']"
       >{{ b.label }}</button>

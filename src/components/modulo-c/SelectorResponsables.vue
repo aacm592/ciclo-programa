@@ -28,7 +28,7 @@ const responsables = computed({
     <button
       type="button"
       @click="mostrarDropdownResponsables = !mostrarDropdownResponsables"
-      class="w-full glass-input rounded-xl px-3 py-2 text-left text-slate-800 dark:text-slate-200 font-sans text-sm outline-none focus:ring-2 focus:ring-jade/30 transition-all cursor-pointer bg-white/70 dark:bg-slate-900/40 flex justify-between items-center"
+      class="w-full min-h-[44px] glass-input rounded-xl px-3.5 py-2.5 text-left text-slate-800 dark:text-slate-200 font-sans text-sm outline-none focus:ring-2 focus:ring-jade/30 transition-all cursor-pointer bg-white/70 dark:bg-slate-900/40 flex justify-between items-center"
     >
       <span class="truncate pr-4 font-semibold text-jade">
         {{ responsables.length > 0 ? responsables.join(', ') : 'Selecciona dirigente(s)...' }}
@@ -40,7 +40,7 @@ const responsables = computed({
     <div
       v-if="mostrarDropdownResponsables"
       @mouseleave="mostrarDropdownResponsables = false"
-      class="dropdown-responsables absolute top-[65px] left-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-gris-lavanda/30 dark:border-white/10 rounded-xl shadow-lg z-50 p-3 max-h-60 overflow-y-auto animate-fade-in"
+      class="dropdown-responsables absolute top-full mt-2 left-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-gris-lavanda/30 dark:border-white/10 rounded-xl shadow-lg z-50 p-3.5 max-h-60 overflow-y-auto animate-fade-in"
     >
       <div class="flex justify-between items-center mb-2 pb-2 border-b border-gris-lavanda/20 dark:border-white/10">
         <span class="text-xs font-bold text-morado dark:text-slate-200 uppercase tracking-wide">
@@ -49,7 +49,7 @@ const responsables = computed({
         <button
           type="button"
           @click="mostrarDropdownResponsables = false"
-          class="text-rose-500 hover:text-rose-700 font-bold px-1 text-xs cursor-pointer"
+          class="text-rose-500 hover:text-rose-700 font-bold px-2 py-1 text-xs cursor-pointer"
         >
           Cerrar
         </button>
@@ -59,7 +59,7 @@ const responsables = computed({
         <label
           v-for="dirigente in store.dirigentes"
           :key="dirigente"
-          class="flex items-center gap-2 cursor-pointer hover:bg-jade/10 dark:hover:bg-slate-800 p-1.5 rounded-lg transition-colors"
+          class="flex items-center gap-2.5 cursor-pointer hover:bg-jade/10 dark:hover:bg-slate-800 p-2 rounded-lg transition-colors"
         >
           <input
             type="checkbox"

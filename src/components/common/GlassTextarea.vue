@@ -17,7 +17,7 @@ defineProps({
       v-model="model"
       :rows="rows"
       :placeholder="placeholder"
-      class="glass-input rounded-xl px-4 py-3 text-slate-800 font-sans text-sm placeholder:text-gris-lavanda resize-y"
+      class="w-full min-w-0 glass-input rounded-xl px-4 py-3 text-slate-800 font-sans text-sm placeholder:text-gris-lavanda resize-y"
     ></textarea>
   </div>
 </template>

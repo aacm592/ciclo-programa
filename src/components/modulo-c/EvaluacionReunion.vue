@@ -97,7 +97,7 @@ watch(
 
     <div v-if="programa" class="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in">
       <section
-        class="lg:col-span-1 bg-white/60 dark:bg-slate-900/70 backdrop-blur-md p-6 rounded-2xl border border-white/60 dark:border-white/10 space-y-6 shadow-sm h-fit"
+        class="lg:col-span-1 bg-white/60 dark:bg-slate-900/70 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-white/60 dark:border-white/10 space-y-5 sm:space-y-6 shadow-sm h-fit"
       >
         <h4
           class="font-display font-black text-morado dark:text-white tracking-wider uppercase border-b border-gris-lavanda/20 dark:border-white/10 pb-3"
@@ -165,17 +165,17 @@ watch(
       </section>
 
       <section
-        class="lg:col-span-2 bg-white/40 p-5 rounded-xl border border-white/60 space-y-5 shadow-sm"
+        class="lg:col-span-2 bg-white/50 dark:bg-slate-900/70 p-5 sm:p-6 rounded-2xl border border-white/60 dark:border-white/10 space-y-6 shadow-sm"
       >
-        <h4 class="font-display font-black text-morado tracking-wide uppercase mb-4">
+        <h4 class="font-display font-black text-morado dark:text-white tracking-wide uppercase mb-2">
           Cuestionario de Evaluación
         </h4>
 
-        <div class="space-y-3 pb-4 border-b border-gris-lavanda/20">
+        <div class="space-y-3.5 pb-5 border-b border-gris-lavanda/20 dark:border-white/10">
           <h5 class="text-xs font-display font-bold text-jade uppercase tracking-wider">
             Control de Asistencia
           </h5>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4">
             <GlassInput
               v-for="campo in CAMPOS_ASISTENCIA"
               :key="campo.key"
@@ -186,21 +186,21 @@ watch(
           </div>
         </div>
 
-        <div class="space-y-4">
+        <div class="space-y-5">
           <div
             v-for="pregunta in PREGUNTAS_EVALUACION"
             :key="pregunta.key"
-            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4"
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4"
           >
             <p class="text-xs font-display font-bold text-morado dark:text-slate-200 uppercase tracking-wider">
               {{ pregunta.label }}
             </p>
 
-            <div class="flex items-center gap-4 shrink-0">
+            <div class="flex flex-wrap items-center gap-5 shrink-0">
               <label
                 v-for="opcion in OPCIONES_EVALUACION"
                 :key="opcion"
-                class="inline-flex items-center gap-1.5 text-sm cursor-pointer select-none transition-colors"
+                class="inline-flex items-center gap-2 py-1 text-sm cursor-pointer select-none transition-colors"
                 :class="
                   programa.evaluacion[pregunta.key] === opcion
                     ? 'text-jade font-bold'

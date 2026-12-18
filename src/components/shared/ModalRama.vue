@@ -43,7 +43,7 @@ const estilosRama = {
       v-if="show"
       class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-fade-in"
       >
-        <div class="bg-white/100 dark:bg-slate-900 border border-gris-lavanda/40 dark:border-gris-lavanda/20 rounded-3xl shadow-2xl max-w-sm w-full p-7 space-y-6">
+        <div class="bg-white/100 dark:bg-slate-900 border border-gris-lavanda/40 dark:border-gris-lavanda/20 rounded-3xl shadow-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-6 sm:p-7 space-y-5 sm:space-y-6">
           <template v-if="!ramaPendiente">
             <h3 class="text-xl font-bold font-display text-morado dark:text-white text-center tracking-tight">
               ¿A qué rama corresponde este ciclo?

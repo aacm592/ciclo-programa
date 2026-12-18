@@ -27,7 +27,7 @@ const verificarFechas = (e, mostrarError) => {
       <GlassInput v-model="store.encabezado.cicloNumero" type="number" label="Ciclo N°" />
       <div>
         <div
-          class="grid grid-cols-2 gap-4"
+          class="grid grid-cols-1 sm:grid-cols-2 gap-4"
           @input="verificarFechas($event, false)"
           @change="verificarFechas($event, false)"
           @keyup="verificarFechas($event, false)"

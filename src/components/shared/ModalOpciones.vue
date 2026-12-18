@@ -57,7 +57,7 @@ const procesarImportacion = async (e) => {
       @click.self="$emit('close')"
       class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 animate-fade-in"
     >
-      <div class="bg-white/95 dark:bg-[#0f172a] border border-gris-lavanda/30 dark:border-slate-700/70 rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-6">
+      <div class="bg-white/95 dark:bg-[#0f172a] border border-gris-lavanda/30 dark:border-slate-700/70 rounded-2xl shadow-2xl max-w-lg w-full max-h-[88dvh] overflow-y-auto p-5 sm:p-6 space-y-5 sm:space-y-6">
         <!-- Encabezado -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5 text-morado dark:text-white">
@@ -85,7 +85,7 @@ const procesarImportacion = async (e) => {
             Ciclo activo
           </label>
           <div class="flex items-center rounded-xl border border-gris-lavanda/30 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/70 focus-within:border-jade/60 transition-colors">
-            <div class="relative flex-1">
+            <div class="relative flex-1 min-w-0">
               <select
                 :value="store.cicloActivoId ?? ''"
                 @change="alCambiarCiclo"

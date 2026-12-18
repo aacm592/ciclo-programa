@@ -14,9 +14,9 @@ const mesesAgrupados = computed(() => agruparPorMes(store.cronograma))
     No hay sábados generados en el cronograma. Define las fechas en el Módulo A.
   </p>
 
-  <div v-else class="space-y-3">
-    <div class="flex justify-end">
-      <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+  <div v-else class="space-y-5">
+    <div class="flex justify-start sm:justify-end">
+      <label class="inline-flex items-center gap-2.5 py-1 cursor-pointer select-none">
         <input
           v-model="store.usarPlantillaHorario"
           type="checkbox"
@@ -72,13 +72,13 @@ const mesesAgrupados = computed(() => agruparPorMes(store.cronograma))
 /* Da acceso a los tokens (jade, morado...) y a la variante dark: de Tailwind */
 @reference "../../style.css";
 
-/* --- Contenedor: una columna por mes --- */
+/* --- Contenedor: vertical en móvil, una columna por mes en escritorio --- */
 .cronograma {
-  @apply flex items-start gap-6 overflow-x-auto pb-6 snap-x;
+  @apply flex flex-col md:flex-row items-stretch md:items-start gap-6 md:overflow-x-auto pb-4 md:pb-6 md:snap-x;
 }
 
 .cronograma__mes {
-  @apply flex flex-col gap-3 flex-1 shrink-0 snap-start min-w-[280px] max-w-[300px];
+  @apply flex flex-col gap-3.5 w-full md:flex-1 md:shrink-0 md:snap-start md:min-w-[280px] md:max-w-[300px];
 }
 
 .cronograma__mes-titulo {
@@ -88,7 +88,7 @@ const mesesAgrupados = computed(() => agruparPorMes(store.cronograma))
 
 /* --- Tarjeta de cada sábado --- */
 .sabado {
-  @apply rounded-xl p-3 border shadow-sm transition-all duration-300;
+  @apply rounded-xl p-4 md:p-3.5 border shadow-sm transition-all duration-300;
   @apply bg-white/50 border-gris-lavanda/20 dark:bg-black/30 dark:border-white/10;
 }
 
@@ -97,7 +97,7 @@ const mesesAgrupados = computed(() => agruparPorMes(store.cronograma))
 }
 
 .sabado__cabecera {
-  @apply flex justify-between items-center mb-3;
+  @apply flex justify-between items-center gap-2 mb-3;
 }
 
 .sabado__fecha {
@@ -109,8 +109,8 @@ const mesesAgrupados = computed(() => agruparPorMes(store.cronograma))
 }
 
 .sabado__toggle {
-  @apply text-[10px] font-bold px-2 py-1 rounded-md cursor-pointer transition-colors;
-  @apply bg-gris-lavanda/10 text-gris-lavanda hover:bg-gris-lavanda/20;
+  @apply text-xs md:text-[11px] font-bold px-3 py-1.5 md:px-2.5 md:py-1 rounded-lg cursor-pointer transition-colors;
+  @apply bg-gris-lavanda/15 text-slate-600 dark:text-slate-300 hover:bg-gris-lavanda/25;
 }
 
 .sabado--cancelado .sabado__toggle {

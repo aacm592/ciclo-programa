@@ -12,7 +12,7 @@ defineProps({
   <button
     :type="type"
     :class="[
-      'px-5 py-2.5 rounded-xl font-display font-bold text-sm transition-all duration-200 cursor-pointer active:scale-95',
+      'px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl font-display font-bold text-sm leading-snug transition-all duration-200 cursor-pointer active:scale-95',
       variant === 'primary' ? 'bg-jade text-white shadow-md shadow-jade/30 hover:bg-[#057a54]' : '',
       variant === 'secondary'
         ? 'bg-morado text-white shadow-md shadow-morado/30 hover:bg-[#35307a]'

@@ -41,12 +41,12 @@ const agregarDirigente = () => {
         type="text"
         placeholder="Nuevo dirigente"
         @keyup.enter="agregarDirigente"
-        class="flex-1 bg-transparent px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
+        class="flex-1 min-w-0 bg-transparent px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
       />
       <button
         type="button"
         @click="agregarDirigente"
-        class="px-5 py-2.5 bg-jade hover:bg-emerald-600 text-white text-sm font-bold transition-colors cursor-pointer"
+        class="px-4 sm:px-5 py-2.5 shrink-0 bg-jade hover:bg-emerald-600 text-white text-sm font-bold transition-colors cursor-pointer"
       >
         Añadir
       </button>
