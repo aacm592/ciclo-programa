@@ -6,8 +6,8 @@ import roversRaw from '../data/objetivosEducativosRovers.txt?raw'
 export const RAMAS = Object.freeze([
   { id: 'lobatos', nombre: 'Lobatos', etapas: [{ clave: 'media', etiqueta: 'Pata tierna - Saltador' }, { clave: 'tardia', etiqueta: 'Rastreador - Cazador' }] },
   { id: 'exploradores', nombre: 'Exploradores', etapas: [{ clave: 'media', etiqueta: 'Pista-Senda' }, { clave: 'tardia', etiqueta: 'Rumbo-Travesía' }] },
-  { id: 'pioneros', nombre: 'Pioneros', etapas: [{ clave: 'media', etiqueta: 'Adolescencia' }, { clave: 'tardia', etiqueta: 'Adolescencia' }] },
-  { id: 'rovers', nombre: 'Rovers', etapas: [{ clave: 'media', etiqueta: 'Juventud' }, { clave: 'tardia', etiqueta: 'Juventud' }] }
+  { id: 'pioneros', nombre: 'Pioneros', etapas: [{ clave: 'media', etiqueta: 'Adolescencia' }] },
+  { id: 'rovers', nombre: 'Rovers', etapas: [{ clave: 'media', etiqueta: 'Juventud' }] }
 ])
 
 export const areasCrecimiento = Object.freeze([
@@ -24,9 +24,10 @@ const MAPA_ETAPAS = {
   tardia: ['tardia'],
   prepubertad: ['media'],
   pubertad: ['tardia'],
-  adolescencia: ['media', 'tardia'],
-  juventud: ['media', 'tardia']
+  adolescencia: ['media'],
+  juventud: ['media']
 }
+
 
 const parsearTextoAObjetivos = (textoPlano) => {
   const areaObj = Object.fromEntries(areasCrecimiento.map((area) => [area, { media: [], tardia: [] }]))
