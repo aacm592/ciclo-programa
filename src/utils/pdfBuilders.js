@@ -1,5 +1,5 @@
 import autoTable from 'jspdf-autotable'
-import { agruparPorMes, formatearResponsables, PREGUNTAS_EVALUACION } from '../stores/cicloUtils'
+import { agruparPorMes, formatearResponsables, PREGUNTAS_EVALUACION } from '../stores/cicloUtils.js'
 
 const COLOR_CUADERNILLO = [128, 53, 13] // #80350D
 
@@ -36,7 +36,13 @@ const ESTILO_BASE = {
 
 const ESTILO_COMPACTO = {
   ...ESTILO_BASE,
-  styles: { ...ESTILO_BASE.styles, fontSize: 8, cellPadding: 1.8 }
+  margin: { left: 12, right: 12, top: 9, bottom: 9 },
+  styles: {
+    ...ESTILO_BASE.styles,
+    fontSize: 7.5,
+    cellPadding: { top: 1.4, right: 1.8, bottom: 1.4, left: 1.8 },
+    minCellHeight: 0
+  }
 }
 
 const debajo = (doc, margen) => doc.lastAutoTable.finalY + margen
@@ -175,13 +181,13 @@ export function generarModuloC(doc, store) {
     const objs = prog.objetivosEducativos || []
 
     doc.setFont('helvetica', 'bold')
-    doc.setFontSize(10)
-    doc.text('PLANIFICACIÓN DE REUNIONES', 14, 12)
+    doc.setFontSize(9.5)
+    doc.text('PLANIFICACIÓN DE REUNIONES', 12, 9.5)
 
     // 1. Encabezado de reunión
     autoTable(doc, {
       ...ESTILO_COMPACTO,
-      startY: 15,
+      startY: 11.5,
       body: [
         [
           cab('Grupo'),
