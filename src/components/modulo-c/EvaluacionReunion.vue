@@ -132,9 +132,7 @@ watch(
                   {{ fila.actividad || 'Actividad sin nombre' }}
                 </p>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Resp: {{ fila.responsables || 'N/A' }}{{
-                    fila.duracion != null && fila.duracion !== '' ? ` | ${fila.duracion} min` : ''
-                  }}
+                  {{ fila.responsables || 'N/A' }}
                 </p>
               </div>
             </li>
@@ -154,10 +152,10 @@ watch(
               <template v-if="objetivo.area">
                 <p class="font-bold text-morado dark:text-white">{{ objetivo.area }}</p>
                 <p v-if="objetivo.media" class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
-                  <span class="font-bold text-jade">Media:</span> {{ objetivo.media }}
+                  <span class="font-bold text-jade">- </span> {{ objetivo.media }}
                 </p>
                 <p v-if="objetivo.tardia" class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
-                  <span class="font-bold text-jade">Tardía:</span> {{ objetivo.tardia }}
+                  <span class="font-bold text-jade">- </span> {{ objetivo.tardia }}
                 </p>
               </template>
               <p v-else class="text-[11px] text-slate-400 italic">Área {{ index + 1 }} no definida</p>

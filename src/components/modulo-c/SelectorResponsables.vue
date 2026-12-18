@@ -71,7 +71,7 @@ const responsables = computed({
         </label>
         
         <span v-if="store.dirigentes.length === 0" class="text-xs text-slate-500 italic">
-          Sin dirigentes. Añádelos en el menú principal.
+          Sin dirigentes. Añádelos en las opciones.
         </span>
       </div>
     </div>
